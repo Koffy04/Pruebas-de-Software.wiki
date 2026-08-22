@@ -1,0 +1,45 @@
+## Supuestos
+- Se asume que el método de inicio de sesión es externo al del correo institucional que la universidad provee
+## Análisis de requerimientos
+### Ambigüedades, vacíos, riesgos o conflictos
+"*Consultar préstamos vigentes, futuros y atrasados.*" - "*Registrar personas autorizadas.*" - "*Registrar y consultar equipos.*" - "*Consultar préstamos vigentes, futuros y atrasados.*" - "*Registrar entregas, devoluciones y cancelaciones.*"
+- \[**Riesgo**] El traslado de datos de la planilla a una base de datos podría generar perdidas de datos o traer errores de antemano, por lo que podría existir la posibilidad de volver a ingresar inventario.
+- \[**Vacío**] Ausencia de la existencia de restricciones o reglas que el sistema deba seguir, para permitir préstamos de los solicitantes.
+- \[**Vacío**] Se desconoce la estructura que, la base de datos del sistema, deba utilizar para almacenar la información, así como la información o tipo de dato, que debe almacenar cada variable en particular.
+- \[**Vacío/Riesgo**] ¿Cómo el sistema actuará conforme a la pérdida de un equipo?
+
+"*Aprobar o rechazar solicitudes.*" - "*Solicitar la reserva o préstamo de uno o más equipos.*"
+- \[**Riesgo**] Bajo la existencia de varios encargados, la respuesta de una misma solicitud al mismo tiempo, el sistema requiere de aplicar una forma de resolver ese tipo de problema.
+- \[**Vacío**] No considera si el rechazo o aprobación le acompaña un comentario, alguna información sobre los plazos o de algún mensaje que permita saber al solicitante, que su solicitud tuvo respuesta.
+- \[**Vacío**] No existe un límite, a lo que conlleva al tiempo, donde un solicitante puede tener un equipo prestado.
+
+"*Proteger el acceso mediante inicio de sesión.*"
+- \[**Vacío**] No considera el uso de inicios de sesión a través de cuentas externas (ej: Google, cuenta institucional).
+
+"*simple, confiable, que evite problemas con los prestamos*"
+- \[**Ambigüedad**] ¿Qué es "simple"? Esto no puede medirse de manera objetiva, por lo que los significados varían dependiendo de la persona y necesita un consenso de antemano.
+- \[**Ambigüedad**] ¿A qué "problemas" se refiere? Es necesario especificar si se trata de un problema que apunte a un apartado en particular, o si es solamente una forma de decir que se quieren evitar errores de software, lo cual es repetitivo mencionarlo debido al significado de "confiable".
+### ¿Preguntas que realizaría al cliente?
+- ¿Cuántas personas estarán como encargados, hay otra distinción de rol?
+- ¿Se ocuparan cuentas, como la de Google o institucional, para iniciar sesión?
+- ¿Está dispuesto a los gastos dedicados al software?
+- ¿A qué se refiere con que el sistema sea simple? ¿Y confiable? ¿Y que evite problemas con los préstamos?
+- ¿Qué tan masivo es el uso y peticiones que recibe actualmente?
+- Detálleme las condiciones del préstamo, y que cosas actualmente pide al usuario para pedir un préstamo. ¿Existe algo que quiera cambiar de lo que se anota en la planilla actualmente?
+- ¿Existen medidas a tomar en caso de perdida o daños a un equipo? ¿Existen penalizaciones a los solicitantes para este tipo de casos u otros?
+### Requerimientos mejorados
+- El sistema debe solicitar al usuario su nombre, correo y contraseña para registrarse. Para iniciar sesión se solicita el correo y contraseña. Para que el solicitante pueda solicitar, debe hacerlo con tres días de anticipación y declarando el tiempo de uso, hasta una semana antes de devolverlo. El equipo debe figurar como en "buen estado" para ser prestado. Adicionalmente, un encargado debe considerar aprobar o rechazar la solicitud, para que el solicitante pueda retirarlo en el plazo correspondiente.
+### Reglas del negocio
+**Exclusiones**
+- El sistema no se encargara de gestionar los pagos, ni tampoco los implementará, así como la lógica de penalización monetaria, en caso de existir, y un calculo del monto, respecto a lo anterior. Cada solicitante deberá formalmente arreglar con el encargado la forma de pago, básicamente, el programa no ofrecerá la facultad de pagar por internet.
+- El sistema no buscará implementar una integración directa con el portal universitario, por lo que funcionará como una aplicación externa.
+
+**Reglas de negocio**
+- El usuario debe tener un correo perteneciente a la organización para registrarse como campo obligatorio.
+- Si el usuario se atrasa, tiene un monto fijo de penalización asociado a la cantidad de días de atraso respecto al ultimo día que debería haberlo entregado.
+- El usuario no puede pedir mas de 1 equipo.
+- El usuario debe pedir con antelación un equipo y su solicitud debe ser aprobada.
+
+**Alcance**
+- El usuario será capaz de ver la lista de equipos y el estado del equipo, generar la solicitud de préstamo y ver el estado de esta, si es rechazada o aprobada. Ellos pueden ver si tienen deuda, multa y si son aptos para solicitar préstamo.
+- El Encargado será capaz de ver las solicitudes por los equipos y usuarios, además de aceptar o rechazar solicitudes, adicionalmente puede ver y modificar la situación de los usuarios.
