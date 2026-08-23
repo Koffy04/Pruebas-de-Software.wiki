@@ -1,6 +1,6 @@
 ## Supuestos
 - Se asume que el método de inicio de sesión es externo al del correo institucional que la universidad provee.
-- Se asume solo un rol maestro: Encargado. Bajo el contexto quien este de turno será quien tenga acceso a la cuenta.
+- Se asume solo un rol maestro: Encargado, bajo este contexto quien este de turno será quien tenga acceso a la cuenta.
 
 ## Análisis de requerimientos
 ### Ambigüedades, vacíos, riesgos o conflictos
