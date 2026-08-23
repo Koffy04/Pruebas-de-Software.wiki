@@ -39,7 +39,7 @@
 **Reglas de negocio**
 - El usuario debe existir en los registros para solicitar un préstamo.
 - Si el usuario se atrasa, tiene un monto fijo de penalización asociado a la cantidad de días de atraso respecto al ultimo día que debería haberlo entregado.
-- El usuario no puede pedir mas de 1 equipo.
+- El usuario no puede pedir mas de 1 equipo, y solo puede cancelar su préstamo mientras esta en espera a ser aprobado.
 - El usuario debe pedir con antelación un equipo y su solicitud debe ser aprobada.
 
 **Alcance**
