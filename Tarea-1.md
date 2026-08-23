@@ -11,7 +11,7 @@
 - \[**Vacío/Riesgo**] ¿Cómo el sistema actuará conforme a la pérdida de un equipo?
 
 "*Aprobar o rechazar solicitudes.*" - "*Solicitar la reserva o préstamo de uno o más equipos.*"
-- \[**Riesgo**] Bajo la existencia de varios encargados, la respuesta de una misma solicitud al mismo tiempo, el sistema requiere de aplicar una forma de resolver ese tipo de problema.
+- \[**Riesgo**] Bajo la existencia de varios encargados, puede existir respuesta de una misma solicitud al mismo tiempo. Para eso, el sistema requiere de aplicar una forma de resolver ese tipo de problema.
 - \[**Vacío**] No considera si el rechazo o aprobación le acompaña un comentario, alguna información sobre los plazos o de algún mensaje que permita saber al solicitante, que su solicitud tuvo respuesta.
 - \[**Vacío**] No existe un límite, a lo que conlleva al tiempo, donde un solicitante puede tener un equipo prestado.
 
