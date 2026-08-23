@@ -30,7 +30,7 @@
 - Detálleme las condiciones del préstamo, y que cosas actualmente pide al usuario para pedir un préstamo. ¿Existe algo que quiera cambiar de lo que se anota en la planilla actualmente?
 - ¿Existen medidas a tomar en caso de perdida o daños a un equipo? ¿Existen penalizaciones a los solicitantes para este tipo de casos u otros?
 ### Requerimientos mejorados
-- El sistema debe solicitar al usuario su nombre, correo y contraseña para registrarse. Para iniciar sesión se solicita el correo y contraseña. Para que el solicitante pueda solicitar, debe hacerlo con tres días de anticipación y declarando el tiempo de uso, hasta una semana antes de devolverlo. El equipo debe figurar como en "buen estado" para ser prestado. Adicionalmente, un encargado debe considerar aprobar o rechazar la solicitud, para que el solicitante pueda retirarlo en el plazo correspondiente.
+- El sistema debe solicitar al usuario su nombre, correo y contraseña para registrarse. Para iniciar sesión se solicita el correo y contraseña. Para que el solicitante pueda solicitar, debe estar registrado y debe hacerlo con tres días de anticipación y declarando el tiempo de uso, hasta una semana antes de devolverlo. El equipo debe figurar como en "Óptimo" para ser prestado. Adicionalmente, un encargado debe considerar aprobar o rechazar la solicitud, para que el solicitante pueda retirarlo en el plazo correspondiente.
 ### Reglas del negocio
 **Exclusiones**
 - El sistema no se encargara de gestionar los pagos, ni tampoco los implementará, así como la lógica de penalización monetaria, en caso de existir, y un calculo del monto, respecto a lo anterior. Cada solicitante deberá formalmente arreglar con el encargado la forma de pago, básicamente, el programa no ofrecerá la facultad de pagar por internet.
@@ -46,3 +46,12 @@
 - El usuario será capaz de ver la lista de equipos y el estado del equipo, generar la solicitud de préstamo y ver el estado de esta, si es rechazada o aprobada. Ellos pueden ver si tienen deuda, multa y si son aptos para solicitar préstamo.
 
 El Encargado será capaz de ver las solicitudes por los equipos y usuarios, además de aceptar o rechazar solicitudes, adicionalmente puede ver y modificar la situación de los usuarios.
+
+**Criterios de Aceptación**
+
+-Dado que un estudiante (usuario) cuando quiera un equipo que este disponible para usar y lo seleccione para 
+"solicitar préstamo" entonces, el sistema mostrará por consola "Solicitud Realizada".  
+-Dado que un estudiante (usuario) cuando quiera cancelar una solicitud y esté seguro de hacerlo entonces, el sistema mostrará por consola "Solicitud cancelada".
+-Dado que un estudiante (usuario) cuando quiera iniciar sesión e ingrese un correo inexistente entonces, el sistema mostrará por consola "Vuelve a ingresar correo y contraseña"
+-Dado que un estudiante (usuario) cuando quiera registrarse e ingrese correo y contraseñas válidos entonces el sistema mostrará por consola "Bienvenido nombre_usuario, ahora puedes solicitar préstamos."
+-Dado que un encargado, cuando quiera aprobar una solicitud y seleccione esta para aprobarla, entonces el sistema mostrará por consola "Se ha aprobado la solicitud de nombre_usuario".
