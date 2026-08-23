@@ -37,7 +37,7 @@
 - El sistema no buscará implementar una integración directa con el portal universitario, por lo que funcionará como una aplicación externa.
 
 **Reglas de negocio**
-- El usuario debe tener un correo perteneciente a la organización para registrarse como campo obligatorio.
+- El usuario debe existir en los registros para solicitar un préstamo.
 - Si el usuario se atrasa, tiene un monto fijo de penalización asociado a la cantidad de días de atraso respecto al ultimo día que debería haberlo entregado.
 - El usuario no puede pedir mas de 1 equipo.
 - El usuario debe pedir con antelación un equipo y su solicitud debe ser aprobada.
