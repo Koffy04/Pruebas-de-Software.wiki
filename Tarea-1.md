@@ -49,9 +49,11 @@ El Encargado será capaz de ver las solicitudes por los equipos y usuarios, adem
 
 **Criterios de Aceptación**
 
--Dado que un estudiante (usuario) cuando quiera un equipo que este disponible para usar y lo seleccione para 
+- Dado que un estudiante (usuario) cuando quiera un equipo que este disponible para usar y lo seleccione para 
 "solicitar préstamo" entonces, el sistema mostrará por consola "Solicitud Realizada".  
--Dado que un estudiante (usuario) cuando quiera cancelar una solicitud y esté seguro de hacerlo entonces, el sistema mostrará por consola "Solicitud cancelada".
--Dado que un estudiante (usuario) cuando quiera iniciar sesión e ingrese un correo inexistente entonces, el sistema mostrará por consola "Vuelve a ingresar correo y contraseña"
--Dado que un estudiante (usuario) cuando quiera registrarse e ingrese correo y contraseñas válidos entonces el sistema mostrará por consola "Bienvenido nombre_usuario, ahora puedes solicitar préstamos."
--Dado que un encargado, cuando quiera aprobar una solicitud y seleccione esta para aprobarla, entonces el sistema mostrará por consola "Se ha aprobado la solicitud de nombre_usuario".
+- Dado que un estudiante (usuario) cuando quiera cancelar una solicitud y esté seguro de hacerlo entonces, el sistema mostrará por consola "Solicitud cancelada".
+- Dado que un estudiante (usuario) cuando quiera iniciar sesión e ingrese un correo inexistente entonces, el sistema mostrará por consola "Vuelve a ingresar correo y contraseña"
+- Dado que un estudiante (usuario) cuando quiera registrarse e ingrese correo y contraseñas válidos entonces el sistema mostrará por consola "Bienvenido nombre_usuario, ahora puedes solicitar préstamos."
+- Dado que un encargado, cuando quiera aprobar una solicitud y seleccione esta para aprobarla, entonces el sistema mostrará por consola "Se ha aprobado la solicitud de nombre_usuario".
+- Dado que un encargado, cuando quiera prohibir a un usuario de hacer préstamos y lo seleccione, entonces el sistema mostrará por consola "Se ha inhabilitado las solicitudes de nombre_usuario".
+- Dado que un usuario/Encargado cuando quiera solicitar un préstamos y quiera ver la lista de equipos y seleccione esta opción, entonces el sistema mostrará detalladamente por consola la lista de equipos.
