@@ -49,15 +49,15 @@ El Encargado será capaz de ver las solicitudes por los equipos y usuarios, adem
 
 **Criterios de Aceptación**
 
-- Dado que un estudiante (usuario) cuando quiera un equipo que este disponible para usar y lo seleccione para 
-"solicitar préstamo" entonces, el sistema mostrará por consola "Solicitud Realizada".  
-- Dado que un estudiante (usuario) cuando quiera cancelar una solicitud y esté seguro de hacerlo entonces, el sistema mostrará por consola "Solicitud cancelada".
-- Dado que un estudiante (usuario) cuando quiera iniciar sesión e ingrese un correo inexistente entonces, el sistema mostrará por consola "Vuelve a ingresar correo y contraseña"
-- Dado que un estudiante (usuario) cuando quiera registrarse e ingrese correo y contraseñas válidos entonces el sistema mostrará por consola "Bienvenido nombre_usuario, ahora puedes solicitar préstamos."
-- Dado que un encargado, cuando quiera aprobar una solicitud y seleccione esta para aprobarla, entonces el sistema mostrará por consola "Se ha aprobado la solicitud de nombre_usuario".
-- Dado que un encargado, cuando quiera prohibir a un usuario de hacer préstamos y lo seleccione, entonces el sistema mostrará por consola "Se ha inhabilitado las solicitudes de nombre_usuario".
-- Dado que un encargado, cuando quiera cambiar el estado de un equipo y lo seleccione, entonces el sistema mostrará por consola "Se ha cambiado el estado de nombre_equipo".
-- Dado que un usuario/Encargado cuando quiera solicitar un préstamos y quiera ver la lista de equipos y seleccione esta opción, entonces el sistema mostrará detalladamente por consola la lista de equipos.
+- CA-01 Dado que un estudiante (usuario), cuando quiera un equipo que este disponible para usar y lo seleccione para 
+"solicitar préstamo" entonces, el sistema mostrará por consola "Solicitud Realizada" generando y registrando la solicitud en la planilla de solicitudes.  
+- CA-02 Dado que un estudiante (usuario), cuando quiera cancelar una solicitud y esté seguro de hacerlo entonces, el sistema mostrará por consola "Solicitud cancelada" mientras que internamente la solicitud figure con un cambio de Cancelada.
+- CA-03 Dado que un estudiante (usuario), cuando quiera iniciar sesión e ingrese un correo inexistente entonces, el sistema mostrará por consola "Vuelve a ingresar correo y contraseña" invalidando su inicio de sesión.
+- CA-04 Dado que un estudiante (usuario), cuando quiera registrarse e ingrese correo y contraseñas válidos entonces el sistema mostrará por consola "Bienvenido nombre_usuario, ahora puedes solicitar préstamos." ingresando así los datos necesarios en la planilla de usuarios.
+- CA-05 Dado que un encargado, cuando quiera aprobar una solicitud y seleccione esta para aprobarla, entonces el sistema mostrará por consola "Se ha aprobado la solicitud de nombre_usuario", cambiando el dato del estado de la solicitud del usuario en la planilla de solicitudes.
+- CA-06 Dado que un encargado, cuando quiera prohibir a un usuario de hacer préstamos y lo seleccione, entonces el sistema mostrará por consola "Se ha inhabilitado las solicitudes de nombre_usuario", inhabilitando al dicho usuario en la planilla de usuarios.
+- CA-07 Dado que un encargado, cuando quiera cambiar el estado de un equipo y lo seleccione, entonces el sistema mostrará por consola "Se ha cambiado el estado de nombre_equipo", cambiando el estado de dicho equipo en la planilla de equipos.
+- CA-08 Dado que un usuario, cuando quiera solicitar un préstamos y quiera ver la lista de equipos y seleccione esta opción, entonces el sistema mostrará detalladamente por consola la lista de equipos utilizando la planilla de equipos.
 
 ## Verificación y Validación
 
@@ -70,3 +70,19 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
 ### Actividades de verificación
 
 ### Actividades de validación
+
+
+### Matriz de Trazabilidad
+
+| ID requerimiento | Criterio de aceptación | Evidencia de implementación | Casos de prueba | Resultado |
+| :--- | :--- | :--- | :--- | :--- |
+| **RF-01** | CA-01 | `main.py -> solicitar_prestamo()` | CP-01 | Aprobado |
+| **RF-02** | CA-02 | `main.py -> cancelar_solicitud()` | CP-02 | Aprobado |
+| **RF-03** | CA-03 | `auth.py -> login()` | CP-03 | Aprobado |
+| **RF-04** | CA-04 | `auth.py -> registrar_usuario()` | CP-04 | Aprobado |
+| **RF-05** | CA-05 | `admin.py -> aprobar_solicitud()` | CP-05 | Aprobado |
+| **RF-06** | CA-06 | `admin.py -> inhabilitar_usuario()` | CP-06 | Aprobado |
+| **RF-07** | CA-07 | `inventario.py -> cambiar_estado()` | CP-07 | Aprobado |
+| **RF-08** | CA-08 | `inventario.py -> consultar_catalogo()` | CP-08 | Aprobado |
+| **RF-09** | CA-09 | `prestamos.py -> calcular_multa()` | CP-09 | Aprobado |
+| **RF-10** | CA-10 | `prestamos.py -> registrar_devolucion()` | CP-10 | Aprobado |
