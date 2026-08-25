@@ -43,7 +43,7 @@
 - El usuario debe pedir con antelación un equipo y su solicitud debe ser aprobada.
 
 **Alcance**
-- El usuario será capaz de ver la lista de equipos y el estado del equipo, generar la solicitud de préstamo y ver el estado de esta, si es rechazada o aprobada. Ellos pueden ver si tienen deuda, multa y si son aptos para solicitar préstamo.
+- El usuario será capaz de ver la lista de equipos generar la solicitud de préstamo y ver el estado de esta, si está pendiente, rechazada o aprobada. También, en caso de no estar habilitados para solicitar, podrán revisar la razón
 
 El Encargado será capaz de ver las solicitudes por los equipos y usuarios, además de aceptar o rechazar solicitudes, adicionalmente puede ver y modificar la situación de los usuarios.
 
