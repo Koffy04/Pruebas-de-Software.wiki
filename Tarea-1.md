@@ -58,3 +58,15 @@ El Encargado será capaz de ver las solicitudes por los equipos y usuarios, adem
 - Dado que un encargado, cuando quiera prohibir a un usuario de hacer préstamos y lo seleccione, entonces el sistema mostrará por consola "Se ha inhabilitado las solicitudes de nombre_usuario".
 - Dado que un encargado, cuando quiera cambiar el estado de un equipo y lo seleccione, entonces el sistema mostrará por consola "Se ha cambiado el estado de nombre_equipo".
 - Dado que un usuario/Encargado cuando quiera solicitar un préstamos y quiera ver la lista de equipos y seleccione esta opción, entonces el sistema mostrará detalladamente por consola la lista de equipos.
+
+## Verificación y Validación
+
+Considerando el sistema y los requisitos dados, la información resulta ser subjetiva para cada miembro y, aunque en el equipo se llegue a un consenso, esta idea del sistema puede diferir con lo solicitado originalmente. Esto produce un problema de **verificación**, ya que no sabemos si realmente la aplicación funciona conforme a los requisitos.
+
+Considerando los requisitos dados, no podemos saber a ciencia cierta si el sistema puede resolver las restricciones esperadas. Por esto mismo, como equipo, lo único que podemos hacer es llegar a una idea relativa, respecto a situaciones similares de la realidad. Esto produce un problema de **validación**, ya que no sabemos si los requisitos dados harán que el sistema resuelva el problema de forma completa.
+
+A continuación, teniendo en cuenta la diferencia entre validación y verificación, podemos definir las siguientes actividades.
+
+### Actividades de verificación
+
+### Actividades de validación
