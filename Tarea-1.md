@@ -1,6 +1,7 @@
 ## Supuestos
 - Se asume que el método de inicio de sesión es externo al del correo institucional que la universidad provee.
 - Se asume solo un rol maestro: Encargado, bajo este contexto quien este de turno será quien tenga acceso a la cuenta.
+- Se asume un costo de reparo, sin embargo no se aplicará bajo este contexto. 
 
 ## Análisis de requerimientos
 ### Ambigüedades, vacíos, riesgos o conflictos
@@ -30,7 +31,7 @@
 - Detálleme las condiciones del préstamo, y que cosas actualmente pide al usuario para pedir un préstamo. ¿Existe algo que quiera cambiar de lo que se anota en la planilla actualmente?
 - ¿Existen medidas a tomar en caso de perdida o daños a un equipo? ¿Existen penalizaciones a los solicitantes para este tipo de casos u otros?
 ### Requerimientos mejorados
-- El sistema debe solicitar al usuario su nombre, correo y contraseña para registrarse. Para iniciar sesión se solicita el correo y contraseña. Para que el solicitante pueda solicitar, debe estar registrado y debe hacerlo con tres días de anticipación y declarando el tiempo de uso, hasta una semana antes de devolverlo. El equipo debe figurar como en "Óptimo" para ser prestado. Adicionalmente, un encargado debe considerar aprobar o rechazar la solicitud, para que el solicitante pueda retirarlo en el plazo correspondiente.
+- El sistema debe solicitar al usuario su nombre, correo y contraseña para registrarse. Para iniciar sesión se solicita el correo y contraseña. Para que el solicitante pueda solicitar, debe estar registrado y debe hacerlo con tres días de anticipación y declarando el tiempo de uso, hasta una semana antes de devolverlo. El equipo debe figurar como en "Buen estado" para ser prestado. Adicionalmente, un encargado debe considerar aprobar o rechazar la solicitud, para que el solicitante pueda retirarlo en el plazo correspondiente.
 ### Reglas del negocio
 **Exclusiones**
 - El sistema no se encargara de gestionar los pagos, ni tampoco los implementará, así como la lógica de penalización monetaria, en caso de existir, y un calculo del monto, respecto a lo anterior. Cada solicitante deberá formalmente arreglar con el encargado la forma de pago, básicamente, el programa no ofrecerá la facultad de pagar por internet.
@@ -43,7 +44,8 @@
 - El usuario debe pedir con antelación un equipo y su solicitud debe ser aprobada.
 
 **Alcance**
-- El usuario será capaz de ver la lista de equipos generar la solicitud de préstamo y ver el estado de esta, si está pendiente, rechazada o aprobada. También, en caso de no estar habilitados para solicitar, podrán revisar la razón
+- El usuario será capaz de ver la lista de equipos generar la solicitud de préstamo y ver el estado de esta, si está pendiente, rechazada o aprobada. También podrán revisar si tienen deudas, si tienen condición de estar inhabilitado y más.
+- El encargado tiene la facultad 
 
 El Encargado será capaz de ver las solicitudes por los equipos y usuarios, además de aceptar o rechazar solicitudes, adicionalmente puede ver y modificar la situación de los usuarios.
 
@@ -148,12 +150,12 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
 | ID requerimiento | Criterio de aceptación | Evidencia de implementación | Casos de prueba | Resultado |
 | :--- | :--- | :--- | :--- | :--- |
 | **RF-01** | CA-01 | `main.py -> solicitar_prestamo()` | CP-01 | Aprobado |
-| **RF-02** | CA-02 | `main.py -> cancelar_solicitud()` | CP-02 | Aprobado |
-| **RF-03** | CA-03 | `auth.py -> login()` | CP-03 | Aprobado |
-| **RF-04** | CA-04 | `auth.py -> registrar_usuario()` | CP-04 | Aprobado |
-| **RF-05** | CA-05 | `admin.py -> aprobar_solicitud()` | CP-05 | Aprobado |
-| **RF-06** | CA-06 | `admin.py -> inhabilitar_usuario()` | CP-06 | Aprobado |
-| **RF-07** | CA-07 | `inventario.py -> cambiar_estado()` | CP-07 | Aprobado |
-| **RF-08** | CA-08 | `inventario.py -> consultar_catalogo()` | CP-08 | Aprobado |
-| **RF-09** | CA-09 | `prestamos.py -> calcular_multa()` | CP-09 | Aprobado |
-| **RF-10** | CA-10 | `prestamos.py -> registrar_devolucion()` | CP-10 | Aprobado |
+| **RF-02** | CA-02 | `main.py -> cancelar_solicitud(correo)` | CP-02 | Aprobado |
+| **RF-03** | CA-03 | `access_user.py -> login_check(email, passw)` | CP-03 | Aprobado |
+| **RF-04** | CA-04 | `access_user.py -> register_check(name, email, passw)` | CP-04 | Aprobado |
+| **RF-05** | CA-05 | `access_user.py -> aprobar_solicitud()` | CP-05 | Pendiente |
+| **RF-06** | CA-06 | `access_user.py -> inhabilitar_usuario()` | CP-06 | Pendiente |
+| **RF-07** | CA-07 | `access_item -> cambiar_estado(id,new_state)` | CP-07 | Aprobado |
+| **RF-08** | CA-08 | `access_item -> mostrar_equipos()` | CP-08 | Aprobado |
+| **RF-09** | CA-09 | `access_solicitudes.py -> calcular_multa()` | CP-09 | Aprobado |
+| **RF-10** | CA-10 | `access_solicitudes.py -> registrar_devolucion()` | CP-10 | Pendiente |
