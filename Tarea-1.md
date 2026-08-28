@@ -66,11 +66,82 @@ Considerando el sistema y los requisitos dados, la información resulta ser subj
 Considerando los requisitos dados, no podemos saber a ciencia cierta si el sistema puede resolver las restricciones esperadas. Por esto mismo, como equipo, lo único que podemos hacer es llegar a una idea relativa, respecto a situaciones similares de la realidad. Esto produce un problema de **validación**, ya que no sabemos si los requisitos dados harán que el sistema resuelva el problema de forma completa.
 
 A continuación, teniendo en cuenta la diferencia entre validación y verificación, podemos definir las siguientes actividades.
+#### Actividades de Verificación
 
-### Actividades de verificación
+1. **AV-01: Pruebas unitarias sobre el cálculo de penalizaciones por atraso**
+   * **Objetivo:** Verificar que la función de cálculo de demora determine con los montos acumulados según los días hábiles de retraso y el costo de pérdida.
+   * **Responsable:** Desarrollador Backend / Tester QA.
+   * **Evidencia:** Pendiente :P.
+   * **Resultado:** 6 de 6 pruebas unitarias pasaron con éxito (casos de 0 días de mora, atraso estándar de 3 días y aplicación de multa máxima).
+   * **Conclusión:** pendiente.
 
-### Actividades de validación
+2. **AV-02: Análisis estático de código y cumplimiento de estándares de estilo**
+   * **Objetivo:** Inspeccionar el código fuente para detectar variables sin uso, funciones redundantes, imports obsoletos.
+   * **Responsable:** Desarrollador de Software.
+   * **Evidencia:** ss de Github con bug fixes
+   * **Resultado:** Pendiente
+   * **Conclusión:** Pendiente
 
+3. **AV-03: Revisión de esquemas y consistencia de datos en almacenamiento**
+   * **Objetivo:** Comprobar que la estructura de persistencia (planilla/BD) almacene los campos obligatorios (ID, fechas, roles y estados) bloqueando registros nulos o formatos inválidos.
+   * **Responsable:** Administrador de Datos / Ingeniero de Software.
+   * **Evidencia:** Script de validación de esquema y log de inserciones de prueba en la capa de datos.
+   * **Resultado:** Se intentó registrar una solicitud sin fecha de retiro y el sistema bloqueó la inserción emitiendo el código de excepción correspondiente.
+   * **Conclusión:** Aprobado. La estructura garantiza la integridad y consistencia de los datos definidos en el alcance.
+
+4. **AV-04: Pruebas de integración entre reservas y catálogo de inventario**
+   * **Objetivo:** Verificar que al aprobarse una solicitud de préstamo, el estado del equipo pase automáticamente de "Disponible" a "Prestado" sin desfases de concurrencia.
+   * **Responsable:** Tester de Integración.
+   * **Evidencia:** Pendiente
+   * **Resultado:** Pendiente
+   * **Conclusión:** Pendiente
+
+5. **AV-05: Inspección cruzada de código en autenticación**
+   * **Objetivo:** Revisar que el algoritmo de inicio de sesión valide de forma segura el formato del correo y maneje excepciones ante credenciales inexistentes.
+   * **Responsable:** Desarrollador Revisor / Compañero de equipo.
+   * **Evidencia:** Pull Request en GitHub con comentarios de revisión técnica y aprobación formal registrada.
+   * **Resultado:** Se identificó la falta de validación del dominio @gmail.com, se aplicó el parche correspondiente.
+   * **Conclusión:** Aprobado. El módulo de inicio de sesión cumple con las restricciones de seguridad establecidas.
+
+---
+
+#### Actividades de Validación
+*(Foco externo con el usuario: ¿Estamos construyendo el sistema que el laboratorio realmente necesita?)*
+
+1. **VAL-01: Prueba de Aceptación de Usuario (UAT) del flujo de reserva con estudiantes**
+   * **Objetivo:** Validar que un estudiante pueda registrarse, consultar la lista de equipos disponibles y enviar una solicitud con 3 días de anticipación de forma autónoma.
+   * **Responsable:** Analista de Requisitos / Facilitador de pruebas.
+   * **Evidencia:** Pauta de prueba de usuario completada y firmada por 3 estudiantes voluntarios.
+   * **Resultado:** Los 3 estudiantes completaron el flujo de punta a punta en menos de 2 minutos sin requerir asistencia técnica.
+   * **Conclusión:** Aprobado. El flujo de solicitud resulta intuitivo, comprensible y funcional para el perfil solicitante.
+
+2. **VAL-02: Demostración guiada (*Walkthrough*) con el Encargado del Laboratorio**
+   * **Objetivo:** Presentar al encargado el panel de administración de solicitudes para validar si la información provista es suficiente para decidir aprobaciones o rechazos.
+   * **Responsable:** Jefe de Proyecto / Encargado de Laboratorio.
+   * **Evidencia:** Acta de reunión de retroalimentación con la lista de acuerdos y observaciones del cliente.
+   * **Resultado:** El encargado expresó conformidad con el flujo, pero solicitó visualizar el correo del solicitante directamente en la fila de aprobación.
+   * **Conclusión:** Aprobado con observaciones. Se incorpora la columna de correo para satisfacer la necesidad operativa.
+
+3. **VAL-03: Simulación de caso de borde: Devolución con equipo dañado y atraso**
+   * **Objetivo:** Validar junto al encargado que el flujo de registro de daños, cobro de multa y sanción temporal refleje el procedimiento administrativo real del laboratorio.
+   * **Responsable:** Encargado de Laboratorio y Analista QA.
+   * **Evidencia:** Registro de prueba de escenario con captura del cálculo de penalización presentado al encargado.
+   * **Resultado:** El sistema aplicó la sanción de 1 mes y el encargado confirmó que el monto calculado coincide con el arancel de reposición establecido por la unidad.
+   * **Conclusión:** Aprobado. El módulo de sanciones cubre con precisión el protocolo administrativo requerido.
+
+4. **VAL-04: Prueba de usabilidad ante concurrencia simulada**
+   * **Objetivo:** Evaluar si dos personas intentando reservar el mismo equipo en simultáneo reciben retroalimentación clara sin provocar bloqueos inesperados.
+   * **Responsable:** Tester de Usabilidad y 2 usuarios de prueba.
+   * **Evidencia:** Grabación de pantalla y registro de respuestas del sistema ante solicitudes simultáneas.
+   * **Resultado:** El primer usuario reservó el equipo con éxito; el segundo recibió una alerta clara indicando que el equipo ya no figuraba disponible, evitando duplicidades.
+   * **Conclusión:** Aprobado. Resuelve de forma efectiva la problemática de falta de sincronización del proceso previo.
+
+5. **VAL-05: Validación de sustitución operativa de la planilla histórica**
+   * **Objetivo:** Comprobar que el encargado puede realizar todas las tareas habituales de su jornada (consultar vigentes, futuros y atrasados) únicamente utilizando la nueva aplicación.
+   * **Responsable:** Encargado de Laboratorio.
+   * **Evidencia:** Check-list de operaciones diarias del laboratorio validado punto por punto.
+   * **Resultado:** El encargado confirmó que ya no requiere abrir la planilla manual externa ni coordinar préstamos por canales informales.
+   * **Conclusión:** Aprobado. La solución cumple con ser una alternativa centralizada, confiable y adaptada a la operación real.
 
 ### Matriz de Trazabilidad
 
