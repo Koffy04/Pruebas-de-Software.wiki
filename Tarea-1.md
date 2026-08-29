@@ -74,7 +74,7 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
    * **Objetivo:** Verificar que la función de cálculo de demora determine con los montos acumulados según los días hábiles de retraso y el costo de pérdida.
    * **Responsable:** Desarrollador Backend / Tester QA.
    * **Evidencia:** Pendiente :P.
-   * **Resultado:** 6 de 6 pruebas unitarias pasaron con éxito (casos de 0 días de mora, atraso estándar de 3 días y aplicación de multa máxima).
+   * **Resultado:** Pendiente :P.
    * **Conclusión:** pendiente.
 
 2. **AV-02: Análisis estático de código y cumplimiento de estándares de estilo**
@@ -87,8 +87,8 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
 3. **AV-03: Revisión de esquemas y consistencia de datos en almacenamiento**
    * **Objetivo:** Comprobar que la estructura de persistencia (planilla/BD) almacene los campos obligatorios (ID, fechas, roles y estados) bloqueando registros nulos o formatos inválidos.
    * **Responsable:** Administrador de Datos / Ingeniero de Software.
-   * **Evidencia:** Script de validación de esquema y log de inserciones de prueba en la capa de datos.
-   * **Resultado:** Se intentó registrar una solicitud sin fecha de retiro y el sistema bloqueó la inserción emitiendo el código de excepción correspondiente.
+   * **Evidencia:** Script de validación de esquema y log de inserciones de prueba en la capa de datos y salida de pantalla por sistema.
+   * **Resultado:** Se intentó registrar una solicitud con fecha inválida y el sistema no permitio ingresar esa solicitud.
    * **Conclusión:** Aprobado. La estructura garantiza la integridad y consistencia de los datos definidos en el alcance.
 
 4. **AV-04: Pruebas de integración entre reservas y catálogo de inventario**
@@ -111,10 +111,10 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
 *(Foco externo con el usuario: ¿Estamos construyendo el sistema que el laboratorio realmente necesita?)*
 
 1. **VAL-01: Prueba de Aceptación de Usuario (UAT) del flujo de reserva con estudiantes**
-   * **Objetivo:** Validar que un estudiante pueda registrarse, consultar la lista de equipos disponibles y enviar una solicitud con 3 días de anticipación de forma autónoma.
+   * **Objetivo:** Validar que un usuario pueda registrarse, consultar la lista de equipos disponibles y enviar una solicitud con 3 días de anticipación de forma autónoma.
    * **Responsable:** Analista de Requisitos / Facilitador de pruebas.
-   * **Evidencia:** Pauta de prueba de usuario completada y firmada por 3 estudiantes voluntarios.
-   * **Resultado:** Los 3 estudiantes completaron el flujo de punta a punta en menos de 2 minutos sin requerir asistencia técnica.
+   * **Evidencia:** Salida por sistema de consola
+   * **Resultado:** Generación de registro e inserción de los datos en el csv.
    * **Conclusión:** Aprobado. El flujo de solicitud resulta intuitivo, comprensible y funcional para el perfil solicitante.
 
 2. **VAL-02: Demostración guiada (*Walkthrough*) con el Encargado del Laboratorio**
@@ -124,12 +124,12 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
    * **Resultado:** El encargado expresó conformidad con el flujo, pero solicitó visualizar el correo del solicitante directamente en la fila de aprobación.
    * **Conclusión:** Aprobado con observaciones. Se incorpora la columna de correo para satisfacer la necesidad operativa.
 
-3. **VAL-03: Simulación de caso de borde: Devolución con equipo dañado y atraso**
-   * **Objetivo:** Validar junto al encargado que el flujo de registro de daños, cobro de multa y sanción temporal refleje el procedimiento administrativo real del laboratorio.
+3. **VAL-03: Simulación de caso de borde: Devolución con demora**
+   * **Objetivo:** Validar junto al encargado que el flujo de registro cobro de multa e inhabilitación sean configurables.
    * **Responsable:** Encargado de Laboratorio y Analista QA.
    * **Evidencia:** Registro de prueba de escenario con captura del cálculo de penalización presentado al encargado.
-   * **Resultado:** El sistema aplicó la sanción de 1 mes y el encargado confirmó que el monto calculado coincide con el arancel de reposición establecido por la unidad.
-   * **Conclusión:** Aprobado. El módulo de sanciones cubre con precisión el protocolo administrativo requerido.
+   * **Resultado:** El sistema aplicó la multa y el encargado confirmó que el monto calculado coincide con el arancel de demora.
+   * **Conclusión:** -
 
 4. **VAL-04: Prueba de usabilidad ante concurrencia simulada**
    * **Objetivo:** Evaluar si dos personas intentando reservar el mismo equipo en simultáneo reciben retroalimentación clara sin provocar bloqueos inesperados.
@@ -149,13 +149,13 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
 
 | ID requerimiento | Criterio de aceptación | Evidencia de implementación | Casos de prueba | Resultado |
 | :--- | :--- | :--- | :--- | :--- |
-| **RF-01** | CA-01 | `main.py -> solicitar_prestamo()` | CP-01 | Aprobado |
-| **RF-02** | CA-02 | `main.py -> cancelar_solicitud(correo)` | CP-02 | Aprobado |
-| **RF-03** | CA-03 | `access_user.py -> login_check(email, passw)` | CP-03 | Aprobado |
+| **RF-01** | CA-01 | `main.py -> solicitar_prestamo()` | - | Aprobado |
+| **RF-02** | CA-02 | `main.py -> cancelar_solicitud(correo)` | - | Aprobado |
+| **RF-03** | CA-03 | `access_user.py -> login_check(email, passw)` | - | Aprobado |
 | **RF-04** | CA-04 | `access_user.py -> register_check(name, email, passw)` | CP-04 | Aprobado |
-| **RF-05** | CA-05 | `access_user.py -> aprobar_solicitud()` | CP-05 | Pendiente |
-| **RF-06** | CA-06 | `access_user.py -> inhabilitar_usuario()` | CP-06 | Pendiente |
-| **RF-07** | CA-07 | `access_item -> cambiar_estado(id,new_state)` | CP-07 | Aprobado |
-| **RF-08** | CA-08 | `access_item -> mostrar_equipos()` | CP-08 | Aprobado |
-| **RF-09** | CA-09 | `access_solicitudes.py -> calcular_multa()` | CP-09 | Aprobado |
-| **RF-10** | CA-10 | `access_solicitudes.py -> registrar_devolucion()` | CP-10 | Pendiente |
+| **RF-05** | CA-05 | `access_solicitudes.py -> resolver_solicitud(correo)` | CP-05 | Aprobada |
+| **RF-06** | CA-06 | `access_user.py -> cambiar_estado_usuario(correo,nuevo estado)` | - | Aprobado |
+| **RF-07** | CA-07 | `access_item -> cambiar_estado(id,new_state)` | - | Aprobado |
+| **RF-08** | CA-08 | `access_item -> mostrar_equipos()` | - | Aprobado |
+| **RF-09** | CA-09 | `access_solicitudes.py -> calcular_deuda_demora_usuario(correo_usuario, tarifa_diaria)` | - | Aprobado |
+| **RF-10** | CA-10 | `access_solicitudes.py -> resolver_solicitud(correo)` | -| Aprobado |
