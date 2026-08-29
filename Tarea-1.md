@@ -152,8 +152,8 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
 | **RF-01** | CA-01 | `main.py -> solicitar_prestamo()` | - | Aprobado |
 | **RF-02** | CA-02 | `main.py -> cancelar_solicitud(correo)` | - | Aprobado |
 | **RF-03** | CA-03 | `access_user.py -> login_check(email, passw)` | - | Aprobado |
-| **RF-04** | CA-04 | `access_user.py -> register_check(name, email, passw)` | CP-04 | Aprobado |
-| **RF-05** | CA-05 | `access_solicitudes.py -> resolver_solicitud(correo)` | CP-05 | Aprobada |
+| **RF-04** | CA-04 | `access_user.py -> register_check(name, email, passw)` | - | Aprobado |
+| **RF-05** | CA-05 | `access_solicitudes.py -> resolver_solicitud(correo)` | - | Aprobada |
 | **RF-06** | CA-06 | `access_user.py -> cambiar_estado_usuario(correo,nuevo estado)` | - | Aprobado |
 | **RF-07** | CA-07 | `access_item -> cambiar_estado(id,new_state)` | - | Aprobado |
 | **RF-08** | CA-08 | `access_item -> mostrar_equipos()` | - | Aprobado |
