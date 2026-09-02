@@ -186,3 +186,18 @@ Todo esto con el fin de corroborar los distintos ciclos de prueba, la tabla es r
 | **CP-13** | Combinado / Romper Supuestos | `access_solicitudes.py` / `have_solicitud_correo`, `access_user.py` | Usuario con estado `"I"` (Inhabilitado) o que ya tiene una solicitud `"P"`, `"A"` o `"D"`. | 1. Intentar solicitar un equipo teniendo una reserva previa o estando inhabilitado. | Correo con solicitud activa: `lala@usm.cl`| El sistema bloquea el acceso al catálogo y notifica la restricción. | Bloqueo exitoso: *"Usted ya posee una solicitud en espera..."*. | **Aprobado** |
 | **CP-14** | Combinado / Romper Supuestos | `access_item.py` / `confirmar_equipo`, `have_solicitud_id_equipo` | Equipo en estado `"ME"` (Mal estado) o ya asignado a una solicitud activa. | 1. Forzar ingreso del ID de un equipo dañado o no disponible mediante entrada manual. | ID Equipo: `2` (Estado `ME` o con solicitud previa) | `confirmar_equipo()` retorna `False` e impide la creación de la solicitud. | Muestra alerta: `"< Por favor ingrese un ID válido >"`. | **Aprobado** |
 | **CP-15** | Escenario Completo (E2E) | Flujo Integral del Sistema| Base de datos limpia e inicializada. | 1. Registro de usuario.<br>2. Login solicitante.<br>3. Reserva de equipo.<br>4. Login encargado.<br>5. Aprobación de solicitud.<br>6. Verificación de cálculo de mora. | Flujo completo de datos válidos a través de `main.py`. | Transición consistente de estados a través de todos los módulos (`Registro` $\rightarrow$ `P` $\rightarrow$ `A` $\rightarrow$ `Cálculo de Deuda`). | Flujo end-to-end completado con integridad de datos en todos los CSVs. | **Aprobado** |
+
+
+### Preguntas individuales
+¿Qué ambigüedad influyó más en el diseño y cómo la resolvieron?
+JD: No hubo ninguna ambigüedad a mi parecer, quedo claro a mi parecer, aunque hay problemas de conceptos en el requisitos, como simple y confiable a mi parecer.
+¿Cuál fue la prueba más útil y qué riesgo permitió reducir?
+JD:Pedir una solicitud reveló que si no lo hubieramos hecho antes nos hubiera fallado toda la premisa principal del main.
+¿Qué fallo o comportamiento inesperado detectaron y cómo lo corrigieron? Si no encontraron fallos, justifiquen su confianza en las pruebas.
+JD: En mi opinión, planteamos y definimos bien la lógica para no encontrarnos con algun error inesperado, a lo más fueron problemas de código, pero siempre todo dentro de lo que nosotros teniamos en mente de los posibles resultados esperados, nos dejabamos notas entre mi compañero y yo de lo que fallaba para seguir avanzando de manera interna. Si eran errores de codigo, el otro por su lado hacia un commit arreglandolo y así trabajabamos.
+¿Qué aporte de su compañero o compañera mejoró su trabajo? Incluyan evidencia.
+JD: Mi amigo me enseñó mucho como el orden puede afectar el trabajo, al organizar las cosas permitia encontrar los errores más facil, entonces de verdad aliviaba mucho, adicionalmente mi compañero trabajaba y aportaba mucho y permitía mantener un trabajo casi constante sin necesidad de estar preguntandole si habia pasado algo y eso es valorable, siempre comunicabamos y comentabamos lo de otro por msjs, adjuntamos ambos distintas imagenes de nuestros procesos:
+¿Qué parte del sistema podría fallar todavía?
+JD: Creo que sería mas por parte del uso, más de alguna vez alguien se le olvidará como funciona toda la lógica y fallará pero no por no haberlo programado o algo malo, si no por mal usuario.
+¿Qué aprendieron sobre la diferencia entre verificar y validar?
+JD: Verificar involucra mucho que exista, validar significa que lo que se espera de algo, sea validado, esa es mi experiencia, entender que hay cosas que involucran un apartado más técnico y lo otro el resultado de lo que se entrega despues de lo técnico
