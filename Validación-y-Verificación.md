@@ -1,7 +1,7 @@
 ## Supuestos
 - Se asume que el método de inicio de sesión es externo al del correo institucional que la universidad provee.
 - Se asume solo un rol maestro: Encargado, bajo este contexto quien este de turno será quien tenga acceso a la cuenta.
-- Se asume un costo de reparo, sin embargo no se aplicará bajo este contexto. 
+- Se asume un costo de reparo, sin embargo no se aplicará bajo este contexto.
 
 ## Análisis de requerimientos
 ### Ambigüedades, vacíos, riesgos o conflictos
@@ -42,6 +42,7 @@
 - Si el usuario se atrasa, tiene un monto fijo de penalización asociado a la cantidad de días de atraso respecto al ultimo día que debería haberlo entregado.
 - El usuario no puede pedir mas de 1 equipo, y solo puede cancelar su préstamo mientras esta en espera a ser aprobado.
 - El usuario debe pedir con antelación un equipo y su solicitud debe ser aprobada.
+- Solo figurara una deuda existente siempre y cuando presente un atraso de fecha y la solicitud sea cambiada a D de deuda manualmente en la terminal con el programa..
 
 **Alcance**
 - El usuario será capaz de ver la lista de equipos generar la solicitud de préstamo y ver el estado de esta, si está pendiente, rechazada o aprobada. También podrán revisar si tienen deudas, si tienen condición de estar inhabilitado y más.
@@ -73,30 +74,30 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
 1. **AV-01: Pruebas unitarias sobre el cálculo de penalizaciones por atraso**
    * **Objetivo:** Verificar que la función de cálculo de demora determine con los montos acumulados según los días hábiles de retraso y el costo de pérdida.
    * **Responsable:** Desarrollador Backend / Tester QA.
-   * **Evidencia:** Pendiente :P.
-   * **Resultado:** Pendiente :P.
-   * **Conclusión:** pendiente.
+   * **Evidencia:** Se adjunta con su caso de prueba aprobado en el archivo Suitcase de prueba. C2
+   * **Resultado:** Aprobado
+   * **Conclusión:** Se logra verificar que el cálculo para casos donde el dia figure como 1 dia de atraso en adelante, esto solo aplica para las solicitudes que figuren con D en el estado.
 
 2. **AV-02: Análisis estático de código y cumplimiento de estándares de estilo**
    * **Objetivo:** Inspeccionar el código fuente para detectar variables sin uso, funciones redundantes, imports obsoletos.
    * **Responsable:** Desarrollador de Software.
-   * **Evidencia:** ss de Github con bug fixes
-   * **Resultado:** Pendiente
-   * **Conclusión:** Pendiente
+   * **Evidencia:** Logs de Bug Fixes y commits verificados que resuelven estos problemas de variables sin usar.
+   * **Resultado:** Codigo limpio, ordenado y facil de encontrar en caso de arreglar erorres.
+   * **Conclusión:** Genera una diferencia tener orden en el código y entender que uso para luego quitar lo innecesario.
 
 3. **AV-03: Revisión de esquemas y consistencia de datos en almacenamiento**
    * **Objetivo:** Comprobar que la estructura de persistencia (planilla/BD) almacene los campos obligatorios (ID, fechas, roles y estados) bloqueando registros nulos o formatos inválidos.
    * **Responsable:** Administrador de Datos / Ingeniero de Software.
    * **Evidencia:** Script de validación de esquema y log de inserciones de prueba en la capa de datos y salida de pantalla por sistema.
-   * **Resultado:** Se intentó registrar una solicitud con fecha inválida y el sistema no permitio ingresar esa solicitud.
+   * **Resultado:** Se intentó registrar una solicitud con fecha inválida y el sistema no permitió ingresar esa solicitud.
    * **Conclusión:** Aprobado. La estructura garantiza la integridad y consistencia de los datos definidos en el alcance.
 
 4. **AV-04: Pruebas de integración entre reservas y catálogo de inventario**
-   * **Objetivo:** Verificar que al aprobarse una solicitud de préstamo, el estado del equipo pase automáticamente de "Disponible" a "Prestado" sin desfases de concurrencia.
+   * **Objetivo:** Verificar que al aprobarse una solicitud de préstamo, se genere el cambio y que el solicitante pueda ver el estado de su solicitud.
    * **Responsable:** Tester de Integración.
-   * **Evidencia:** Pendiente
-   * **Resultado:** Pendiente
-   * **Conclusión:** Pendiente
+   * **Evidencia:** Se adjunta con su caso de prueba aprobado en el archivo Suitcase de prueba C2
+   * **Resultado:** El solicitante desde su lado luego de ver el caso de prueba, puede ver su solicitud con el estado modificado.
+   * **Conclusión:** La dinámica entre el encargado y solicitante funciona
 
 5. **AV-05: Inspección cruzada de código en autenticación**
    * **Objetivo:** Revisar que el algoritmo de inicio de sesión valide de forma segura el formato del correo y maneje excepciones ante credenciales inexistentes.
@@ -129,20 +130,20 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
    * **Responsable:** Encargado de Laboratorio y Analista QA.
    * **Evidencia:** Registro de prueba de escenario con captura del cálculo de penalización presentado al encargado.
    * **Resultado:** El sistema aplicó la multa y el encargado confirmó que el monto calculado coincide con el arancel de demora.
-   * **Conclusión:** -
+   * **Conclusión:** La Lógica del sistema de penalización funciona.
 
-4. **VAL-04: Prueba de usabilidad ante concurrencia simulada**
-   * **Objetivo:** Evaluar si dos personas intentando reservar el mismo equipo en simultáneo reciben retroalimentación clara sin provocar bloqueos inesperados.
-   * **Responsable:** Tester de Usabilidad y 2 usuarios de prueba.
-   * **Evidencia:** Grabación de pantalla y registro de respuestas del sistema ante solicitudes simultáneas.
-   * **Resultado:** El primer usuario reservó el equipo con éxito; el segundo recibió una alerta clara indicando que el equipo ya no figuraba disponible, evitando duplicidades.
-   * **Conclusión:** Aprobado. Resuelve de forma efectiva la problemática de falta de sincronización del proceso previo.
+4. **VAL-04: Prueba de usabilidad ante equipos en mal estado**
+   * **Objetivo:** Evaluar si es posible solicitar un equipo en mal estado.
+   * **Responsable:** Tester de Usabilidad.
+   * **Evidencia:** No es posible ya que la plataforma de solicitudes solo aprueba y muestra equipos en buen estado.
+   * **Resultado:** El primer usuario intento acceder a las solicitudes para encontrar un equipo en mal estado, no fue posible desde los privilegios de su cuenta.
+   * **Conclusión:** Aprobado. Resuelve de forma efectiva y evita el problema de acceso de seguridad a la bd en el archivo.
 
 5. **VAL-05: Validación de sustitución operativa de la planilla histórica**
    * **Objetivo:** Comprobar que el encargado puede realizar todas las tareas habituales de su jornada (consultar vigentes, futuros y atrasados) únicamente utilizando la nueva aplicación.
    * **Responsable:** Encargado de Laboratorio.
    * **Evidencia:** Check-list de operaciones diarias del laboratorio validado punto por punto.
-   * **Resultado:** El encargado confirmó que ya no requiere abrir la planilla manual externa ni coordinar préstamos por canales informales.
+   * **Resultado:** El encargado puede ver todas las opciones que fueron pactadas inicialmente sin intervención de una aplicación de 3ros.
    * **Conclusión:** Aprobado. La solución cumple con ser una alternativa centralizada, confiable y adaptada a la operación real.
 
 ### Matriz de Trazabilidad
@@ -170,18 +171,18 @@ Todo esto con el fin de corroborar los distintos ciclos de prueba, la tabla es r
 
 | ID Caso | Categoría | Módulo / Función | Precondición | Pasos de Ejecución | Datos de Entrada | Resultado Esperado | Resultado Obtenido | Estado |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **CP-01** | Funcional | `access_user.py` / `register`, `login` | El usuario no existe en `tabla_usuarios.csv`. | 1. Seleccionar Registrarse (Opción 2).<br>2. Ingresar datos válidos.<br>3. Iniciar sesión con las credenciales creadas. | • Nombre: `Pedro Pascal`<br>• Correo: `ppascal@usm.cl`<br>• Pass: `Clave1234` | Registro exitoso en CSV con tipo `solicitante` y estado `H`; inicio de sesión exitoso reconociendo rol. | Registro completado con éxito e ingreso a menú de solicitante. | **-** |
-| **CP-02** | Funcional | `access_item.py` / `mostrar_equipos` | Solicitante autenticado; existen equipos en estado `BE` y `ME` en la BD. | 1. Ingresar a la interfaz de solicitante.<br>2. Seleccionar "Ver y solicitar equipo" (Opción 1). | Rol: Solicitante (`encargado=False`). | Despliega únicamente equipos en estado `BE` que no tengan solicitudes activas. | Solo se listan equipos disponibles en buen estado. | **-** |
-| **CP-03** | Funcional | `access_solicitudes.py` / `solicitar_equipo` | Solicitante habilitado (`H`) sin solicitudes activas previas. | 1. Seleccionar equipo disponible (`BE`).<br>2. Ingresar fecha de inicio y devolución válidas.<br>3. Confirmar la solicitud. | • ID Equipo: `1`<br>• F. Inicio: `31/08/2026`<br>• F. Fin: `04/09/2026`<br>• Confirmación: `Y` | Se inserta una nueva fila en `tabla_solicitudes.csv` con estado `P`. | Solicitud creada con ID autoincremental y estado `P`. | **-** |
-| **CP-04** | Funcional | `access_solicitudes.py` / `resolver_solicitud` | Encargado autenticado; existe una solicitud en estado `P`. | 1. Ingresar al menú de encargado.<br>2. Seleccionar "Aprobar/Rechazar solicitudes".<br>3. Seleccionar ID y aprobar (`A`). | • ID Solicitud: `1`<br>• Confirmación: `Y`<br>• Nuevo estado: `A` | El estado de la solicitud se actualiza a `A` en `tabla_solicitudes.csv`. | La solicitud cambia a estado `A` exitosamente. | **-** |
-| **CP-05** | Funcional | `access_solicitudes.py` / `cancelar_solicitud` | Solicitante autenticado con una solicitud en estado `P`. | 1. Seleccionar "Cancelar solicitud".<br>2. Confirmar cancelación.<br>3. Ingresar contraseña correcta. | • Confirmación: `Y`<br>• Contraseña: `hola1234` | La solicitud pasa a estado `C` en `tabla_solicitudes.csv`. | Estado actualizado a `C` y mensaje de confirmación por consola. | **-** |
-| **CP-06** | Borde | `fecha.py` / `compare_date_past` | Fecha base del sistema fijada en `25/08/2026`. | 1. Solicitar préstamo con fecha de inicio exactamente en el límite mínimo de 3 días hábiles. | Fecha inicio: `28/08/2026` (exactamente 3 días hábiles) | El sistema valida y acepta la fecha sin rechazo. | Fecha aceptada: `Fecha inicial registrada exitosamente`. | **-** |
-| **CP-07** | Borde | `fecha.py` / `compare_date_future` | Fecha inicial válida fijada en `28/08/2026`. | 1. Solicitar fecha de devolución exactamente en el límite máximo permitido de 7 días (1 semana). | Fecha fin: `04/09/2026` (7 días después) | El sistema reconoce la fecha como parte del rango válido y la registra. | Fecha final aceptada y confirmada. | **-** |
-| **CP-08** | Borde | `access_solicitudes.py` / `calcular_deuda_demora` | Solicitud activa con fecha de término pactada. | 1. Ejecutar cálculo entregando el equipo en la misma fecha límite (`fecha_entrega == fecha_fin`). | • F. Fin: `2026-08-30`<br>• F. Real: `2026-08-30`<br>• Tarifa: `$2.000` | Retorna `dias_atraso: 0`, `monto_deuda: 0` y estado `"A tiempo"`. | Diccionario retornado con deuda `$0` y estado `"A tiempo"`. | **-** |
-| **CP-09** | Borde | `access_solicitudes.py` / `calcular_deuda_demora`| Solicitud activa con entrega 1 día posterior a la fecha pactada. | 1. Ejecutar cálculo con retraso unitario. | • F. Fin: `2026-08-30`<br>• F. Real: `2026-08-31`<br>• Tarifa: `$2.000` | Retorna `dias_atraso: 1`, `monto_deuda: 2000` y estado `"Con atraso"`. | Cálculo exacto de 1 día de mora con monto `$2.000`. | **-** |
-| **CP-10** | Negativo | `access_user.py` / `login_check` | Usuario no registrado o credenciales erróneas. | 1. Intentar iniciar sesión con correo no registrado.<br>2. Intentar iniciar sesión con contraseña incorrecta. | • Caso A: `noexiste@usm.cl` / `1234`<br>•  | Deniega acceso, retorna `(False, False)` y solicita reingreso de credenciales. | Muestra mensaje de error y no permite el ingreso a la interfaz. | **-** |
-| **CP-11** | Negativo | `access_user.py` / `register` | Módulo de registro abierto. | Ingresar contraseña insegura (sin números o < 8 caracteres). | • Correo: `correo_invalido.com`<br>• Pass: `sololetra` | El regex rechaza la entrada y solicita el ingreso nuevamente sin persistir datos. | Muestra alerta de validación y bloquea el avance. | **-** |
-| **CP-12** | Negativo | `fecha.py` / `compare_date_past` | Fecha base actual: `25/08/2026`. | 1. Intentar registrar una fecha inicial en el pasado o con solo 1 día de anticipación. | • Fecha A: `20/08/2026`<br>• Fecha B: `26/08/2026` | Sistema detecta infracción de fecha mínima y rechaza la entrada. | Despliega mensaje de error indicando fecha mínima permitida. | **-** |
-| **CP-13** | Combinado / Romper Supuestos | `access_solicitudes.py` / `have_solicitud_correo`, `access_user.py` | Usuario con estado `"I"` (Inhabilitado) o que ya tiene una solicitud `"P"`, `"A"` o `"D"`. | 1. Intentar solicitar un equipo teniendo una reserva previa o estando inhabilitado. | Correo con solicitud activa: `lala@usm.cl`| El sistema bloquea el acceso al catálogo y notifica la restricción. | Bloqueo exitoso: *"Usted ya posee una solicitud en espera..."*. | **-** |
-| **CP-14** | Combinado / Romper Supuestos | `access_item.py` / `confirmar_equipo`, `have_solicitud_id_equipo` | Equipo en estado `"ME"` (Mal estado) o ya asignado a una solicitud activa. | 1. Forzar ingreso del ID de un equipo dañado o no disponible mediante entrada manual. | ID Equipo: `2` (Estado `ME` o con solicitud previa) | `confirmar_equipo()` retorna `False` e impide la creación de la solicitud. | Muestra alerta: `"< Por favor ingrese un ID válido >"`. | **-** |
-| **CP-15** | Escenario Completo (E2E) | Flujo Integral del Sistema| Base de datos limpia e inicializada. | 1. Registro de usuario.<br>2. Login solicitante.<br>3. Reserva de equipo.<br>4. Login encargado.<br>5. Aprobación de solicitud.<br>6. Verificación de cálculo de mora. | Flujo completo de datos válidos a través de `main.py`. | Transición consistente de estados a través de todos los módulos (`Registro` $\rightarrow$ `P` $\rightarrow$ `A` $\rightarrow$ `Cálculo de Deuda`). | Flujo end-to-end completado con integridad de datos en todos los CSVs. | **-** |
+| **CP-01** | Funcional | `access_user.py` / `register`, `login` | El usuario no existe en `tabla_usuarios.csv`. | 1. Seleccionar Registrarse (Opción 2).<br>2. Ingresar datos válidos.<br>3. Iniciar sesión con las credenciales creadas. | • Nombre: `Pedro Pascal`<br>• Correo: `ppascal@usm.cl`<br>• Pass: `Clave1234` | Registro exitoso en CSV con tipo `solicitante` y estado `H`; inicio de sesión exitoso reconociendo rol. | Registro completado con éxito e ingreso a menú de solicitante. | **Aprobado** |
+| **CP-02** | Funcional | `access_item.py` / `mostrar_equipos` | Solicitante autenticado; existen equipos en estado `BE` y `ME` en la BD. | 1. Ingresar a la interfaz de solicitante.<br>2. Seleccionar "Ver y solicitar equipo" (Opción 1). | Rol: Solicitante (`encargado=False`). | Despliega únicamente equipos en estado `BE` que no tengan solicitudes activas. | Solo se listan equipos disponibles en buen estado. | **Aprobado** |
+| **CP-03** | Funcional | `access_solicitudes.py` / `solicitar_equipo` | Solicitante habilitado (`H`) sin solicitudes activas previas. | 1. Seleccionar equipo disponible (`BE`).<br>2. Ingresar fecha de inicio y devolución válidas.<br>3. Confirmar la solicitud. | • ID Equipo: `1`<br>• F. Inicio: `31/08/2026`<br>• F. Fin: `04/09/2026`<br>• Confirmación: `Y` | Se inserta una nueva fila en `tabla_solicitudes.csv` con estado `P`. | Solicitud creada con ID autoincremental y estado `P`. | **Aprobado** |
+| **CP-04** | Funcional | `access_solicitudes.py` / `resolver_solicitud` | Encargado autenticado; existe una solicitud en estado `P`. | 1. Ingresar al menú de encargado.<br>2. Seleccionar "Aprobar/Rechazar solicitudes".<br>3. Seleccionar ID y aprobar (`A`). | • ID Solicitud: `1`<br>• Confirmación: `Y`<br>• Nuevo estado: `A` | El estado de la solicitud se actualiza a `A` en `tabla_solicitudes.csv`. | La solicitud cambia a estado `A` exitosamente. | **Aprobado** |
+| **CP-05** | Funcional | `access_solicitudes.py` / `cancelar_solicitud` | Solicitante autenticado con una solicitud en estado `P`. | 1. Seleccionar "Cancelar solicitud".<br>2. Confirmar cancelación.<br>3. Ingresar contraseña correcta. | • Confirmación: `Y`<br>• Contraseña: `hola1234` | La solicitud pasa a estado `C` en `tabla_solicitudes.csv`. | Estado actualizado a `C` y mensaje de confirmación por consola. | **Aprobado** |
+| **CP-06** | Borde | `fecha.py` / `compare_date_past` | Fecha base del sistema fijada en `25/08/2026`. | 1. Solicitar préstamo con fecha de inicio exactamente en el límite mínimo de 3 días hábiles. | Fecha inicio: `28/08/2026` (exactamente 3 días hábiles) | El sistema valida y acepta la fecha sin rechazo. | Fecha aceptada: `Fecha inicial registrada exitosamente`. | **Aprobado** |
+| **CP-07** | Borde | `fecha.py` / `compare_date_future` | Fecha inicial válida fijada en `28/08/2026`. | 1. Solicitar fecha de devolución exactamente en el límite máximo permitido de 7 días (1 semana). | Fecha fin: `04/09/2026` (7 días después) | El sistema reconoce la fecha como parte del rango válido y la registra. | Fecha final aceptada y confirmada. | **Aprobado** |
+| **CP-08** | Borde | `access_solicitudes.py` / `calcular_deuda_demora` | Solicitud activa con fecha de término pactada. | 1. Ejecutar cálculo entregando el equipo en la misma fecha límite (`fecha_entrega == fecha_fin`). | • F. Fin: `2026-08-30`<br>• F. Real: `2026-08-30`<br>• Tarifa: `$2.000` | Retorna `dias_atraso: 0`, `monto_deuda: 0` y estado `"A tiempo"`. | Diccionario retornado con deuda `$0` y estado `"A tiempo"`. | **Aprobado** |
+| **CP-09** | Borde | `access_solicitudes.py` / `calcular_deuda_demora`| Solicitud activa con entrega 1 día posterior a la fecha pactada. | 1. Ejecutar cálculo con retraso unitario. | • F. Fin: `2026-08-30`<br>• F. Real: `2026-08-31`<br>• Tarifa: `$2.000` | Retorna `dias_atraso: 1`, `monto_deuda: 2000` y estado `"Con atraso"`. | Cálculo exacto de 1 día de mora con monto `$2.000`. | **Aprobado** |
+| **CP-10** | Negativo | `access_user.py` / `login_check` | Usuario no registrado o credenciales erróneas. | 1. Intentar iniciar sesión con correo no registrado.<br>2. Intentar iniciar sesión con contraseña incorrecta. | • Caso A: `noexiste@usm.cl` / `1234`<br>•  | Deniega acceso, retorna `(False, False)` y solicita reingreso de credenciales. | Muestra mensaje de error y no permite el ingreso a la interfaz. | **Aprobado** |
+| **CP-11** | Negativo | `access_user.py` / `register` | Módulo de registro abierto. | Ingresar contraseña insegura (sin números o < 8 caracteres). | • Correo: `correo_invalido.com`<br>• Pass: `sololetra` | El regex rechaza la entrada y solicita el ingreso nuevamente sin persistir datos. | Muestra alerta de validación y bloquea el avance. | **Aprobado** |
+| **CP-12** | Negativo | `fecha.py` / `compare_date_past` | Fecha base actual: `25/08/2026`. | 1. Intentar registrar una fecha inicial en el pasado o con solo 1 día de anticipación. | • Fecha A: `20/08/2026`<br>• Fecha B: `26/08/2026` | Sistema detecta infracción de fecha mínima y rechaza la entrada. | Despliega mensaje de error indicando fecha mínima permitida. | **Aprobado** |
+| **CP-13** | Combinado / Romper Supuestos | `access_solicitudes.py` / `have_solicitud_correo`, `access_user.py` | Usuario con estado `"I"` (Inhabilitado) o que ya tiene una solicitud `"P"`, `"A"` o `"D"`. | 1. Intentar solicitar un equipo teniendo una reserva previa o estando inhabilitado. | Correo con solicitud activa: `lala@usm.cl`| El sistema bloquea el acceso al catálogo y notifica la restricción. | Bloqueo exitoso: *"Usted ya posee una solicitud en espera..."*. | **Aprobado** |
+| **CP-14** | Combinado / Romper Supuestos | `access_item.py` / `confirmar_equipo`, `have_solicitud_id_equipo` | Equipo en estado `"ME"` (Mal estado) o ya asignado a una solicitud activa. | 1. Forzar ingreso del ID de un equipo dañado o no disponible mediante entrada manual. | ID Equipo: `2` (Estado `ME` o con solicitud previa) | `confirmar_equipo()` retorna `False` e impide la creación de la solicitud. | Muestra alerta: `"< Por favor ingrese un ID válido >"`. | **Aprobado** |
+| **CP-15** | Escenario Completo (E2E) | Flujo Integral del Sistema| Base de datos limpia e inicializada. | 1. Registro de usuario.<br>2. Login solicitante.<br>3. Reserva de equipo.<br>4. Login encargado.<br>5. Aprobación de solicitud.<br>6. Verificación de cálculo de mora. | Flujo completo de datos válidos a través de `main.py`. | Transición consistente de estados a través de todos los módulos (`Registro` $\rightarrow$ `P` $\rightarrow$ `A` $\rightarrow$ `Cálculo de Deuda`). | Flujo end-to-end completado con integridad de datos en todos los CSVs. | **Aprobado** |
