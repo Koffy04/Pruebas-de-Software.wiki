@@ -3,4 +3,4 @@
 - Dan González 202273543-0
 
 # Tareas
-- [Tarea 1](https://github.com/Koffy04/Pruebas-de-Software/wiki/Tarea-1)
+- [Tarea 1](https://github.com/Koffy04/Pruebas-de-Software/wiki/Validaci%C3%B3n-y-Verificaci%C3%B3n)
