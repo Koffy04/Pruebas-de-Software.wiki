@@ -189,15 +189,16 @@ Todo esto con el fin de corroborar los distintos ciclos de prueba, la tabla es r
 
 
 ### Preguntas individuales
+
 ¿Qué ambigüedad influyó más en el diseño y cómo la resolvieron?
-JD: No hubo ninguna ambigüedad a mi parecer, quedo claro a mi parecer, aunque hay problemas de conceptos en el requisitos, como simple y confiable a mi parecer.
+- JD: No hubo ninguna ambigüedad a mi parecer, quedo claro a mi parecer, aunque hay problemas de conceptos en el requisitos, como simple y confiable a mi parecer.
 ¿Cuál fue la prueba más útil y qué riesgo permitió reducir?
-JD:Pedir una solicitud reveló que si no lo hubieramos hecho antes nos hubiera fallado toda la premisa principal del main.
+- JD:Pedir una solicitud reveló que si no lo hubieramos hecho antes nos hubiera fallado toda la premisa principal del main.
 ¿Qué fallo o comportamiento inesperado detectaron y cómo lo corrigieron? Si no encontraron fallos, justifiquen su confianza en las pruebas.
-JD: En mi opinión, planteamos y definimos bien la lógica para no encontrarnos con algun error inesperado, a lo más fueron problemas de código, pero siempre todo dentro de lo que nosotros teniamos en mente de los posibles resultados esperados, nos dejabamos notas entre mi compañero y yo de lo que fallaba para seguir avanzando de manera interna. Si eran errores de codigo, el otro por su lado hacia un commit arreglandolo y así trabajabamos.
+- JD: En mi opinión, planteamos y definimos bien la lógica para no encontrarnos con algun error inesperado, a lo más fueron problemas de código, pero siempre todo dentro de lo que nosotros teniamos en mente de los posibles resultados esperados, nos dejabamos notas entre mi compañero y yo de lo que fallaba para seguir avanzando de manera interna. Si eran errores de codigo, el otro por su lado hacia un commit arreglandolo y así trabajabamos.
 ¿Qué aporte de su compañero o compañera mejoró su trabajo? Incluyan evidencia.
-JD: Mi amigo me enseñó mucho como el orden puede afectar el trabajo, al organizar las cosas permitia encontrar los errores más facil, entonces de verdad aliviaba mucho, adicionalmente mi compañero trabajaba y aportaba mucho y permitía mantener un trabajo casi constante sin necesidad de estar preguntandole si habia pasado algo y eso es valorable, siempre comunicabamos y comentabamos lo de otro por msjs, adjuntamos ambos distintas imagenes de nuestros procesos:
+- JD: Mi amigo me enseñó mucho como el orden puede afectar el trabajo, al organizar las cosas permitia encontrar los errores más facil, entonces de verdad aliviaba mucho, adicionalmente mi compañero trabajaba y aportaba mucho y permitía mantener un trabajo casi constante sin necesidad de estar preguntandole si habia pasado algo y eso es valorable, siempre comunicabamos y comentabamos lo de otro por msjs, adjuntamos ambos distintas imagenes de nuestros procesos:
 ¿Qué parte del sistema podría fallar todavía?
-JD: Creo que sería mas por parte del uso, más de alguna vez alguien se le olvidará como funciona toda la lógica y fallará pero no por no haberlo programado o algo malo, si no por mal usuario.
+- JD: Creo que sería mas por parte del uso, más de alguna vez alguien se le olvidará como funciona toda la lógica y fallará pero no por no haberlo programado o algo malo, si no por mal usuario.
 ¿Qué aprendieron sobre la diferencia entre verificar y validar?
-JD: Verificar involucra mucho que exista, validar significa que lo que se espera de algo, sea validado, esa es mi experiencia, entender que hay cosas que involucran un apartado más técnico y lo otro el resultado de lo que se entrega despues de lo técnico
+- JD: Verificar involucra mucho que exista, validar significa que lo que se espera de algo, sea validado, esa es mi experiencia, entender que hay cosas que involucran un apartado más técnico y lo otro el resultado de lo que se entrega despues de lo técnico
