@@ -2,6 +2,8 @@
 - Se asume que el método de inicio de sesión es externo al del correo institucional que la universidad provee.
 - Se asume solo un rol maestro: Encargado, bajo este contexto quien este de turno será quien tenga acceso a la cuenta.
 - Se asume un costo de reparo, sin embargo no se aplicará bajo este contexto.
+- Se asume que el cálculo correcto de fechas (EJ: usar la fecha actual) se verá cuando se tenga que subir a producción
+---
 
 ## Análisis de requerimientos
 ### Ambigüedades, vacíos, riesgos o conflictos
@@ -30,43 +32,41 @@
 - ¿Qué tan masivo es el uso y peticiones que recibe actualmente?
 - Detálleme las condiciones del préstamo, y que cosas actualmente pide al usuario para pedir un préstamo. ¿Existe algo que quiera cambiar de lo que se anota en la planilla actualmente?
 - ¿Existen medidas a tomar en caso de perdida o daños a un equipo? ¿Existen penalizaciones a los solicitantes para este tipo de casos u otros?
-### Requerimientos mejorados
-- El sistema debe solicitar al usuario su nombre, correo y contraseña para registrarse. Para iniciar sesión se solicita el correo y contraseña. Para que el solicitante pueda solicitar, debe estar registrado y debe hacerlo con tres días de anticipación y declarando el tiempo de uso, hasta una semana antes de devolverlo. El equipo debe figurar como en "Buen estado" para ser prestado. Adicionalmente, un encargado debe considerar aprobar o rechazar la solicitud, para que el solicitante pueda retirarlo en el plazo correspondiente.
+
 ### Reglas del negocio
 **Exclusiones**
-- El sistema no se encargara de gestionar los pagos, ni tampoco los implementará, así como la lógica de penalización monetaria, en caso de existir, y un calculo del monto, respecto a lo anterior. Cada solicitante deberá formalmente arreglar con el encargado la forma de pago, básicamente, el programa no ofrecerá la facultad de pagar por internet.
+- El sistema no se encargara de gestionar los pagos, per implementará una forma de calcular la deuda. Cada solicitante deberá formalmente arreglar con el encargado la forma de pago, básicamente, el programa no ofrecerá la facultad de pagar por internet.
 - El sistema no buscará implementar una integración directa con el portal universitario, por lo que funcionará como una aplicación externa.
+- El sistema estará desarrollado de tal forma que el tiempo puede ajustarse, con el fin de facilitar pruebas necesarias. Con ello, la modificación de los estados a través del tiempo no se implementará, dejando ese rol al encargado.
 
 **Reglas de negocio**
-- El usuario debe existir en los registros para solicitar un préstamo.
+- El usuario debe existir en los registros para solicitar un préstamo, así como estar habilitado por el sistema.
 - Si el usuario se atrasa, tiene un monto fijo de penalización asociado a la cantidad de días de atraso respecto al ultimo día que debería haberlo entregado.
-- El usuario no puede pedir mas de 1 equipo, y solo puede cancelar su préstamo mientras esta en espera a ser aprobado.
-- El usuario debe pedir con antelación un equipo y su solicitud debe ser aprobada.
+- El usuario no puede pedir mas de 1 equipo, y solo puede cancelar su préstamo mientras esta en espera a ser aprobado. Una vez aprobado o rechazado, no se podrá solicitar hasta que la solicitud quede como finalizada.
+- El usuario solicitante debe pedir con antelación un equipo (Idealmente 3 o más días de antelación) y su solicitud debe ser aprobada por el encargado.
+- El usuario solicitante puede tener máximo una semana el equipo, siendo acordada la fecha de devolución por el mismo usuario, a través de las posibilidades que otorga el sistema.
 - Solo figurara una deuda existente siempre y cuando presente un atraso de fecha y la solicitud sea cambiada a D de deuda manualmente en la terminal con el programa..
 
 **Alcance**
 - El usuario será capaz de ver la lista de equipos generar la solicitud de préstamo y ver el estado de esta, si está pendiente, rechazada o aprobada. También podrán revisar si tienen deudas, si tienen condición de estar inhabilitado y más.
-- El encargado tiene la facultad 
-
-El Encargado será capaz de ver las solicitudes por los equipos y usuarios, además de aceptar o rechazar solicitudes, adicionalmente puede ver y modificar la situación de los usuarios.
+- El encargado tiene la facultad de ver y modificar los estados de los equipos, usuarios y solicitudes. También posee el poder para inhabilitar a usuarios solicitantes.
 
 **Criterios de Aceptación**
 
-- CA-01 Dado que un estudiante (usuario), cuando quiera un equipo que este disponible para usar y lo seleccione para 
-"solicitar préstamo" entonces, el sistema mostrará por consola "Solicitud Realizada" generando y registrando la solicitud en la planilla de solicitudes.  
-- CA-02 Dado que un estudiante (usuario), cuando quiera cancelar una solicitud y esté seguro de hacerlo entonces, el sistema mostrará por consola "Solicitud cancelada" mientras que internamente la solicitud figure con un cambio de Cancelada.
-- CA-03 Dado que un estudiante (usuario), cuando quiera iniciar sesión e ingrese un correo inexistente entonces, el sistema mostrará por consola "Vuelve a ingresar correo y contraseña" invalidando su inicio de sesión.
-- CA-04 Dado que un estudiante (usuario), cuando quiera registrarse e ingrese correo y contraseñas válidos entonces el sistema mostrará por consola "Bienvenido nombre_usuario, ahora puedes solicitar préstamos." ingresando así los datos necesarios en la planilla de usuarios.
-- CA-05 Dado que un encargado, cuando quiera aprobar una solicitud y seleccione esta para aprobarla, entonces el sistema mostrará por consola "Se ha aprobado la solicitud de nombre_usuario", cambiando el dato del estado de la solicitud del usuario en la planilla de solicitudes.
-- CA-06 Dado que un encargado, cuando quiera prohibir a un usuario de hacer préstamos y lo seleccione, entonces el sistema mostrará por consola "Se ha inhabilitado las solicitudes de nombre_usuario", inhabilitando al dicho usuario en la planilla de usuarios.
-- CA-07 Dado que un encargado, cuando quiera cambiar el estado de un equipo y lo seleccione, entonces el sistema mostrará por consola "Se ha cambiado el estado de nombre_equipo", cambiando el estado de dicho equipo en la planilla de equipos.
-- CA-08 Dado que un usuario, cuando quiera solicitar un préstamos y quiera ver la lista de equipos y seleccione esta opción, entonces el sistema mostrará detalladamente por consola la lista de equipos utilizando la planilla de equipos.
-
+- `CA-01`: *Dado* que un solicitante, *cuando* quiera un equipo que este disponible para usar y lo seleccione para "solicitar préstamo", *entonces* el sistema mostrará por consola "Solicitud Realizada" generando y registrando la solicitud en la planilla de solicitudes.  
+- `CA-02`: *Dado* que un solicitante, *cuando* quiera cancelar una solicitud y esté seguro de hacerlo, *entonces* el sistema mostrará por consola "Solicitud cancelada" mientras que internamente la solicitud figure con un cambio de Cancelada.
+- `CA-03`: *Dado* que un solicitante, *cuando* quiera iniciar sesión e ingrese un correo inexistente, *entonces* el sistema mostrará por consola "Vuelve a ingresar correo y contraseña" invalidando su inicio de sesión.
+- `CA-04`: *Dado* que un solicitante, *cuando* quiera registrarse e ingrese correo y contraseñas válidos, *entonces* el sistema mostrará por consola "Bienvenido nombre_usuario, ahora puedes solicitar préstamos." ingresando así los datos necesarios en la planilla de usuarios.
+- `CA-05`: *Dado* que un encargado, *cuando* quiera aprobar una solicitud y seleccione esta para aprobarla, *entonces* el sistema mostrará por consola "Se ha aprobado la solicitud de nombre_usuario", cambiando el dato del estado de la solicitud del usuario en la planilla de solicitudes.
+- `CA-06`: *Dado* que un encargado, *cuando* quiera prohibir a un usuario de hacer préstamos y lo seleccione, *entonces* el sistema mostrará por consola "Se ha inhabilitado las solicitudes de nombre_usuario", inhabilitando al dicho usuario en la planilla de usuarios.
+- `CA-07`: *Dado* que un encargado, *cuando* quiera cambiar el estado de un equipo y lo seleccione, entonces el *sistema* mostrará por consola "Se ha cambiado el estado de nombre_equipo", cambiando el estado de dicho equipo en la planilla de equipos.
+- `CA-08`: *Dado* que un solicitante, *cuando* quiera solicitar un préstamos y quiera ver la lista de equipos y seleccione esta opción, *entonces* el sistema mostrará detalladamente por consola la lista de equipos utilizando la planilla de equipos.
+- `CA-09`: *Dado* que un solicitante, *cuando* quiera ver el estado de su deuda o si quiere ver si tiene deuda, si seleccione esta opción, *entonces* el sistema mostrará la deuda que posee y, si no posee, que no tiene deuda.
+- `CA-10`: *Dado* que un solicitante, *cuando* quiera solicitar un préstamos y escoja una opción válida, *entonces* el sistema le preguntará la fecha de inicio y finalización del préstamo.
 ## Verificación y Validación
+Considerando el sistema y los requisitos dados, la información resulta ser subjetiva para cada miembro y, aunque en el equipo se llegue a un consenso, esta idea del sistema puede diferir con lo que se quería originalmente. Esto produce un problema de **verificación**, ya que no sabemos si realmente la aplicación funciona de forma correcta.
 
-Considerando el sistema y los requisitos dados, la información resulta ser subjetiva para cada miembro y, aunque en el equipo se llegue a un consenso, esta idea del sistema puede diferir con lo solicitado originalmente. Esto produce un problema de **verificación**, ya que no sabemos si realmente la aplicación funciona conforme a los requisitos.
-
-Considerando los requisitos dados, no podemos saber a ciencia cierta si el sistema puede resolver las restricciones esperadas. Por esto mismo, como equipo, lo único que podemos hacer es llegar a una idea relativa, respecto a situaciones similares de la realidad. Esto produce un problema de **validación**, ya que no sabemos si los requisitos dados harán que el sistema resuelva el problema de forma completa.
+Considerando los requisitos dados, no podemos saber a ciencia cierta si el sistema puede resolver las restricciones esperadas. Por esto mismo, como equipo, lo único que podemos hacer es llegar a una idea relativa, respecto a situaciones similares de la realidad. Esto produce un problema de **validación**, ya que no sabemos si los requisitos dados harán que el sistema resuelva el problema de forma correcta.
 
 A continuación, teniendo en cuenta la diferencia entre validación y verificación, podemos definir las siguientes actividades.
 #### Actividades de Verificación
@@ -106,8 +106,6 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
    * **Resultado:** Se identificó la falta de validación del dominio @gmail.com, se aplicó el parche correspondiente.
    * **Conclusión:** Aprobado. El módulo de inicio de sesión cumple con las restricciones de seguridad establecidas.
 
----
-
 #### Actividades de Validación
 *(Foco externo con el usuario: ¿Estamos construyendo el sistema que el laboratorio realmente necesita?)*
 
@@ -146,23 +144,31 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
    * **Resultado:** El encargado puede ver todas las opciones que fueron pactadas inicialmente sin intervención de una aplicación de 3ros.
    * **Conclusión:** Aprobado. La solución cumple con ser una alternativa centralizada, confiable y adaptada a la operación real.
 
+---
+## Implementación
+[Link del código](https://github.com/Koffy04/Pruebas-de-Software/tree/a37641a64fa6e19b05fcf2be46bba1b16c0eaa82/Tarea_1_PS)
+
+---
+## Estados y reglas del préstamo
+
+---
 ### Matriz de Trazabilidad
 
 | ID requerimiento | Criterio de aceptación | Evidencia de implementación | Casos de prueba | Resultado |
 | :--- | :--- | :--- | :--- | :--- |
-| **RF-01** | CA-01 | `main.py -> solicitar_prestamo()` | - | Aprobado |
-| **RF-02** | CA-02 | `main.py -> cancelar_solicitud(correo)` | - | Aprobado |
-| **RF-03** | CA-03 | `access_user.py -> login_check(email, passw)` | - | Aprobado |
-| **RF-04** | CA-04 | `access_user.py -> register_check(name, email, passw)` | - | Aprobado |
-| **RF-05** | CA-05 | `access_solicitudes.py -> resolver_solicitud(correo)` | - | Aprobada |
-| **RF-06** | CA-06 | `access_user.py -> cambiar_estado_usuario(correo,nuevo estado)` | - | Aprobado |
-| **RF-07** | CA-07 | `access_item -> cambiar_estado(id,new_state)` | - | Aprobado |
-| **RF-08** | CA-08 | `access_item -> mostrar_equipos()` | - | Aprobado |
-| **RF-09** | CA-09 | `access_solicitudes.py -> calcular_deuda_demora_usuario(correo_usuario, tarifa_diaria)` | - | Aprobado |
-| **RF-10** | CA-10 | `access_solicitudes.py -> resolver_solicitud(correo)` | -| Aprobado |
+| **RF-01** | CA-01 | `main.py -> solicitar_prestamo()` | 2 | Aprobado |
+| **RF-02** | CA-02 | `main.py -> cancelar_solicitud()` | 2 | Aprobado |
+| **RF-03** | CA-03 | `access_user.py -> login_check(email, passw)` | 1 | Aprobado |
+| **RF-04** | CA-04 | `access_user.py -> register_check(name, email, passw)` | 1 | Aprobado |
+| **RF-05** | CA-05 | `access_solicitudes.py -> resolver_solicitud()` | 1 | Aprobada |
+| **RF-06** | CA-06 | `access_user.py -> cambiar_estado_usuario(correo,nuevo estado)` | 1 | Aprobado |
+| **RF-07** | CA-07 | `access_item -> cambiar_estado(id,new_state)` | 1 | Aprobado |
+| **RF-08** | CA-08 | `access_item -> mostrar_equipos()` | 2 | Aprobado |
+| **RF-09** | CA-09 | `access_solicitudes.py -> calcular_deuda_demora_usuario()` | 2 | Aprobado |
+| **RF-10** | CA-10 | `access_solicitudes.py -> resolver_solicitud()` | 2 | Aprobado |
 
 
-
+---
 ### 3.7. Estrategia y Ejecución de Pruebas
 
 #### Matriz de Casos de Prueba (15 Casos)
@@ -190,20 +196,26 @@ Todo esto con el fin de corroborar los distintos ciclos de prueba, la tabla es r
 
 ### Preguntas individuales
 
-¿Qué ambigüedad influyó más en el diseño y cómo la resolvieron?
-- JD: No hubo ninguna ambigüedad a mi parecer, quedo claro a mi parecer, aunque hay problemas de conceptos en el requisitos, como simple y confiable a mi parecer.
+*¿Qué ambigüedad influyó más en el diseño y cómo la resolvieron?*
+- **Jaime Donoso**: No hubo ninguna ambigüedad a mi parecer, quedo claro a mi parecer, aunque hay problemas de conceptos en el requisitos, como simple y confiable a mi parecer.
+- **Dan González**: Cuando se mencionó en los requisitos la "simpleza" del sistema, me causó confusión en entender la escala de este sistema y su funcionalidad en el entorno universitario.
 
-¿Cuál fue la prueba más útil y qué riesgo permitió reducir?
-- JD:Pedir una solicitud reveló que si no lo hubieramos hecho antes nos hubiera fallado toda la premisa principal del main.
+*¿Cuál fue la prueba más útil y qué riesgo permitió reducir?*
+- **Jaime Donoso**: Pedir una solicitud reveló que si no lo hubiéramos hecho antes nos hubiera fallado toda la premisa principal del `main`.
+- **Dan González**: La prueba de las fechas nos aseguró casos que, a mi parecer, son difíciles de detectar. Esto evita que se ingresen fechas inválidas que hagan un caos para cuando se trate de hacer una análisis de las solicitudes, como al estilo de las facturas.
 
-¿Qué fallo o comportamiento inesperado detectaron y cómo lo corrigieron? Si no encontraron fallos, justifiquen su confianza en las pruebas.
-- JD: En mi opinión, planteamos y definimos bien la lógica para no encontrarnos con algun error inesperado, a lo más fueron problemas de código, pero siempre todo dentro de lo que nosotros teniamos en mente de los posibles resultados esperados, nos dejabamos notas entre mi compañero y yo de lo que fallaba para seguir avanzando de manera interna. Si eran errores de codigo, el otro por su lado hacia un commit arreglandolo y así trabajabamos.
+*¿Qué fallo o comportamiento inesperado detectaron y cómo lo corrigieron? Si no encontraron fallos, justifiquen su confianza en las pruebas.*
+- **Jaime Donoso**: En mi opinión, planteamos y definimos bien la lógica para no encontrarnos con algún error inesperado, a lo más fueron problemas de código, pero siempre todo dentro de lo que nosotros teníamos en mente de los posibles resultados esperados, nos dejábamos notas entre mi compañero y yo de lo que fallaba para seguir avanzando de manera interna. Si eran errores de código, el otro por su lado hacia un commit arreglándolo y así trabajábamos.
+- **Dan González**: La lógica es en general buena. Pero algunos fallos burdos que provoqué me hicieron dar cuenta de lo complejo que puede ser implementar una "base de datos" con archivos csv. Por ejemplo, el modificar una columna de una fila específica suele ser poco trivial si no se usa una librería externa como `pandas`.
 
-¿Qué aporte de su compañero o compañera mejoró su trabajo? Incluyan evidencia.
-- JD: Mi amigo me enseñó mucho como el orden puede afectar el trabajo, al organizar las cosas permitia encontrar los errores más facil, entonces de verdad aliviaba mucho, adicionalmente mi compañero trabajaba y aportaba mucho y permitía mantener un trabajo casi constante sin necesidad de estar preguntandole si habia pasado algo y eso es valorable, siempre comunicabamos y comentabamos lo de otro por msjs, adjuntamos ambos distintas imagenes de nuestros procesos:
+*¿Qué aporte de su compañero o compañera mejoró su trabajo? Incluyan evidencia.*
+- **Jaime Donoso**: Mi amigo me enseñó mucho como el orden puede afectar el trabajo, al organizar las cosas permitía encontrar los errores más fácil, entonces de verdad aliviaba mucho, adicionalmente mi compañero trabajaba y aportaba mucho y permitía mantener un trabajo casi constante sin necesidad de estar preguntándole si había pasado algo y eso es valorable, siempre comunicábamos y comentábamos lo de otro por mensajes, adjuntamos ambos distintas imágenes de nuestros procesos.
+- **Dan González**: Jaime me ayudó a tener una visión más clara de lo que se buscaba en el proyecto, lo que me permitió sentar las bases de la lógica del sistema. También me ayudó bastante con los casos de prueba, que es algo que yo no soy para nada bueno, y en entender la lógica del negocio, permitiéndome crear límites claros en el propio sistema.
 
 ¿Qué parte del sistema podría fallar todavía?
-- JD: Creo que sería mas por parte del uso, más de alguna vez alguien se le olvidará como funciona toda la lógica y fallará pero no por no haberlo programado o algo malo, si no por mal usuario.
+- **Jaime Donoso**: Creo que sería mas por parte del uso, más de alguna vez alguien se le olvidará como funciona toda la lógica y fallará pero no por no haberlo programado o algo malo, si no por mal usuario.
+- **Dan González**: Siento que el error humano puede causar problemas que el sistema no está preparado para soportar, como el cambio del estado de un solicitante de forma errónea o mal intencionada, que pueda provocar inconsistencia en la información y, por ende, en errores logísticos dentro del sistema.
 
 ¿Qué aprendieron sobre la diferencia entre verificar y validar?
-- JD: Verificar involucra mucho que exista, validar significa que lo que se espera de algo, sea validado, esa es mi experiencia, entender que hay cosas que involucran un apartado más técnico y lo otro el resultado de lo que se entrega despues de lo técnico
+- **Jaime Donoso**: Verificar involucra mucho que exista, validar significa que lo que se espera de algo, sea validado, esa es mi experiencia, entender que hay cosas que involucran un apartado más técnico y lo otro el resultado de lo que se entrega después de lo técnico
+- **Dan González**: Que realmente son bastantes complementarias entre sí. Donde, si verificas algo, estás cerca de validarlo en muchos casos. Pero también es importante saber que eso puede estar erróneo, sobre todo en un proceso donde los requisitos no quedan bien claros.
