@@ -150,6 +150,9 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
 
 ---
 ## Estados y reglas del préstamo
+<img width="1920" height="1080" alt="P1" src="https://github.com/user-attachments/assets/27453222-03af-402f-915d-41a13dcaeb06" />
+<img width="1920" height="1080" alt="P2" src="https://github.com/user-attachments/assets/1e4114e8-5784-423e-85b7-541205de56af" />
+
 
 ---
 ### Matriz de Trazabilidad
