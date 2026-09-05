@@ -172,7 +172,7 @@ A continuación, teniendo en cuenta la diferencia entre validación y verificaci
 
 
 ---
-### 3.7. Estrategia y Ejecución de Pruebas
+## Estrategia y Ejecución de Pruebas
 
 #### Matriz de Casos de Prueba (15 Casos)
 
@@ -196,8 +196,45 @@ Todo esto con el fin de corroborar los distintos ciclos de prueba, la tabla es r
 | **CP-14** | Combinado / Romper Supuestos | `access_item.py` / `confirmar_equipo`, `have_solicitud_id_equipo` | Equipo en estado `"ME"` (Mal estado) o ya asignado a una solicitud activa. | 1. Forzar ingreso del ID de un equipo dañado o no disponible mediante entrada manual. | ID Equipo: `2` (Estado `ME` o con solicitud previa) | `confirmar_equipo()` retorna `False` e impide la creación de la solicitud. | Muestra alerta: `"< Por favor ingrese un ID válido >"`. | **Aprobado** |
 | **CP-15** | Escenario Completo (E2E) | Flujo Integral del Sistema| Base de datos limpia e inicializada. | 1. Registro de usuario.<br>2. Login solicitante.<br>3. Reserva de equipo.<br>4. Login encargado.<br>5. Aprobación de solicitud.<br>6. Verificación de cálculo de mora. | Flujo completo de datos válidos a través de `main.py`. | Transición consistente de estados a través de todos los módulos (`Registro` $\rightarrow$ `P` $\rightarrow$ `A` $\rightarrow$ `Cálculo de Deuda`). | Flujo end-to-end completado con integridad de datos en todos los CSVs. | **Aprobado** |
 
+### Planilla de testing
+[Testing_Tarea1_PS.xlsx](https://github.com/user-attachments/files/31856793/Testing_Tarea1_PS.xlsx)
 
-### Preguntas individuales
+---
+## Uso de inteligencia Artificial (IA)
+- En esta tarea, se uso IA generativa. En específico **Gemini** con el fin de responder dudas, referente a conceptos de la materia, así como ideas de pruebas y corrección de errores en el código.
+- Algunos ejemplos son la [siguiente conversación](https://share.gemini.google/s7HfJvTzSBTh) para entender conceptos
+- Otro ejemplo es una consulta sobre implementar la fecha global al código. El flujo de la conversación fue el siguiente:
+
+`Yo`: "Hola. estoy creando un módulo de python en el cual hago cálculos de fecha, en base a una variable de fecha. Quiero operar en base a una fecha con el formato dado. Me puedes guiar en este proceso?"
+`Gemini`: Para operar matemáticamente con fechas en formato de cadena de texto, necesitas convertir la variable a un objeto `datetime` nativo de Python, realizar el cálculo y luego devolverla a su formato de texto original.
+
+Aquí tienes el código de tu módulo corregido y funcional:
+
+```py
+from datetime import datetime, timedelta
+
+fecha_actual = "25/08/2026"
+
+def plus_3days():
+    # 1. Convertir el texto a un objeto datetime
+    fecha_obj = datetime.strptime(fecha_actual, "%d/%m/%Y")
+    
+    # 2. Sumar los 3 días usando timedelta
+    nueva_fecha_obj = fecha_obj + timedelta(days=3)
+    
+    # 3. Convertir el resultado de vuelta a texto con el mismo formato
+    fecha_final = nueva_fecha_obj.strftime("%d/%m/%Y")
+    
+    return fecha_final
+
+print(plus_3days()) # Salida: 28/08/2026
+```
+- Conforme a lo anterior. Se solicito ayuda de Gemini para resolver el cálculo de deuda, debido a la dificultad que suponía para nosotros calcular en base a fechas.
+
+
+---
+
+## Preguntas individuales
 
 *¿Qué ambigüedad influyó más en el diseño y cómo la resolvieron?*
 - **Jaime Donoso**: No hubo ninguna ambigüedad a mi parecer, quedo claro a mi parecer, aunque hay problemas de conceptos en el requisitos, como simple y confiable a mi parecer.
@@ -222,3 +259,11 @@ Todo esto con el fin de corroborar los distintos ciclos de prueba, la tabla es r
 ¿Qué aprendieron sobre la diferencia entre verificar y validar?
 - **Jaime Donoso**: Verificar involucra mucho que exista, validar significa que lo que se espera de algo, sea validado, esa es mi experiencia, entender que hay cosas que involucran un apartado más técnico y lo otro el resultado de lo que se entrega después de lo técnico
 - **Dan González**: Que realmente son bastantes complementarias entre sí. Donde, si verificas algo, estás cerca de validarlo en muchos casos. Pero también es importante saber que eso puede estar erróneo, sobre todo en un proceso donde los requisitos no quedan bien claros.
+
+---
+## Pruebas de trabajo en equipo
+Se adjuntan algunas capturas de conversaciones y pruebas que demuestran que hubo trabajo conjunto y en equipo
+<img width="937" height="490" alt="image" src="https://github.com/user-attachments/assets/89440e1e-561c-44f7-a323-718aaacc0563" />
+<img width="350" height="162" alt="image2" src="https://github.com/user-attachments/assets/3c5f660b-7eee-439a-8f87-8918e1db46a1" />
+<img width="543" height="563" alt="image3" src="https://github.com/user-attachments/assets/4a5716fe-8af8-42de-a119-4e99e486b918" />
+<img width="1080" height="1697" alt="image4" src="https://github.com/user-attachments/assets/7bc5feb0-02f4-4cc3-bed3-100b3200976c" />
