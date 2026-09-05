@@ -203,6 +203,7 @@ Todo esto con el fin de corroborar los distintos ciclos de prueba, la tabla es r
 ## Uso de inteligencia Artificial (IA)
 - En esta tarea, se uso IA generativa. En específico **Gemini** con el fin de responder dudas, referente a conceptos de la materia, así como ideas de pruebas y corrección de errores en el código.
 - Algunos ejemplos son la [siguiente conversación](https://share.gemini.google/s7HfJvTzSBTh) para entender conceptos
+- Adicionalmente se utilizaron para crear estructuras y guias para realizar esta Wiki de la primera tarea, como la de matriz de trazabilidad y la tabla de casos de prueba.
 - Otro ejemplo es una consulta sobre implementar la fecha global al código. El flujo de la conversación fue el siguiente:
 
 `Yo`: "Hola. estoy creando un módulo de python en el cual hago cálculos de fecha, en base a una variable de fecha. Quiero operar en base a una fecha con el formato dado. Me puedes guiar en este proceso?"
