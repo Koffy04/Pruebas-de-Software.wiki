@@ -1,3 +1,8 @@
+## Introducción
+Trabajo enfocado en la validación y validación a través de la realización de una *tarea*. con el fin de entender las bases de la prueba de software. A través de la definición de requisitos incompletos, nosotros desarrollamos un sistema enfocado en el préstamo de equipo para alumnos universitarios. Este sistema busca suplir de una lógica que permita la solicitud ordenada de equipo, con un encargado, quien será el responsable de aceptar, rechazar u otras acciones referente a las solicitudes.
+
+Con esto en mente, nosotros estaremos desarrollando en los problemas principales que conlleva tener requisitos incompletos, así como el desarrollo de la lógica de negocio y la implementación del sistema, incluyendo testing asociado al propio sistema, considerando un entendimiento de la verificación y validación a través de todo el proceso de esta tarea. Con todo esto dicho procedemos con este trabajo.
+
 ## Supuestos
 - Se asume que el método de inicio de sesión es externo al del correo institucional que la universidad provee.
 - Se asume solo un rol maestro: Encargado, bajo este contexto quien este de turno será quien tenga acceso a la cuenta.
